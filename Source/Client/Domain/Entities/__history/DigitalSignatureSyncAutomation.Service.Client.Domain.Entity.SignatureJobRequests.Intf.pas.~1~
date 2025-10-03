@@ -1,0 +1,7 @@
+unit DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf;
+
+interface
+
+implementation
+
+end.

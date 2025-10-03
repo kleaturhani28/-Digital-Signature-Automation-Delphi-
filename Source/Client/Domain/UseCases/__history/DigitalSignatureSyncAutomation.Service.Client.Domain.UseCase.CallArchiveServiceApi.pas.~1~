@@ -1,0 +1,7 @@
+unit DigitalSignatureAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi;
+
+interface
+
+implementation
+
+end.

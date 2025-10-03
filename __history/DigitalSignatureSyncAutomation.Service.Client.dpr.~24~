@@ -1,0 +1,45 @@
+program DigitalSignatureSyncAutomation.Service.Client;
+
+{$APPTYPE CONSOLE}
+
+{$R *.res}
+
+uses
+  System.SysUtils,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.ArchiveService.Intf in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.ArchiveService.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.ArchiveService in 'Source\Client\Domain\Entities\DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.ArchiveService.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.Intf in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.Intf in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.Intf in 'Source\Client\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureSignerService.Intf in 'Source\Client\Domain\DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureSignerService.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf in 'Source\Client\Domain\DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequestsLog.Intf in 'Source\Client\Domain\DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequestsLog.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests.Intf in 'Source\Client\Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf in 'Source\Client\Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf in 'Source\Client\Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequests in 'Source\Client\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequests.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequestsLog in 'Source\Client\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequestsLog.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureSignerService in 'Source\Client\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureSignerService.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.Intf in 'Source\Client\Presentation\ViewModels\DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main in 'Source\Client\Presentation\ViewModels\DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.pas';
+
+begin
+  try
+    { TODO -oUser -cConsole Main : Insert code here }
+  except
+    on E: Exception do
+      Writeln(E.ClassName, ': ', E.Message);
+  end;
+end.

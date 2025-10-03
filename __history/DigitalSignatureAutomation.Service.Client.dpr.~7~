@@ -1,0 +1,23 @@
+program DigitalSignatureAutomation.Service.Client;
+
+{$APPTYPE CONSOLE}
+
+{$R *.res}
+
+uses
+  System.SysUtils,
+  DigitalSignatureAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf in 'Source\Client\Domain\Entities\DigitalSignatureAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf.pas',
+  DigitalSignatureAutomation.Service.Client.Domain.Entity.PDFFileSignature in 'Source\Client\Domain\Entities\DigitalSignatureAutomation.Service.Client.Domain.Entity.PDFFileSignature.pas',
+  DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf in 'Source\Client\Domain\Entities\DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf.pas',
+  DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequests in 'Source\Client\Domain\Entities\DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequests.pas',
+  DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf in 'Source\Client\Domain\Entities\DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf.pas',
+  DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog in 'Source\Client\Domain\Entities\DigitalSignatureAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.pas';
+
+begin
+  try
+    { TODO -oUser -cConsole Main : Insert code here }
+  except
+    on E: Exception do
+      Writeln(E.ClassName, ': ', E.Message);
+  end;
+end.
