@@ -1,0 +1,13 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf;
+
+interface
+
+type
+
+  IDownloadSignedPDFFileUseCase = interface(IInvokable)
+    ['{F9214BFF-F1D6-496D-AF0A-C930B05305AE}']
+  end;
+
+implementation
+
+end.

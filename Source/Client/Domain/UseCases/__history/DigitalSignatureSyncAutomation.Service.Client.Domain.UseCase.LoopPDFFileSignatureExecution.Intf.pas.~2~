@@ -1,0 +1,14 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.Intf;
+
+interface
+
+type
+
+  ILoopPDFFileSignatureExecutionUseCase = interface(IInvokable)
+    ['{9F89A1A5-911E-4351-AB26-0B19D4E5DF3D}']
+    procedure Run;
+  end;
+
+implementation
+
+end.

@@ -1,0 +1,18 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+  SignatureJobRequestsLog;
+
+interface
+
+uses
+
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf;
+
+type
+
+  TSignatureJobRequestsLog = class(TInterfacedObject, ISignatureJobRequestsLog)
+
+  end;
+
+implementation
+
+end.

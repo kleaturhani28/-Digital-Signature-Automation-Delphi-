@@ -1,0 +1,14 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.Intf;
+
+interface
+
+type
+
+  IReachRunMaxLimitUseCase = interface(IInvokable)
+    ['{79E6ACDE-268E-464E-8926-547056CC8F61}']
+
+  end;
+
+implementation
+
+end.

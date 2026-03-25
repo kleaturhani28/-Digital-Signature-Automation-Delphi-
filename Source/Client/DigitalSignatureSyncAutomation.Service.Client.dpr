@@ -40,7 +40,14 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main in 'Presentation\ViewModels\DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.pas',
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf in 'Presentation\Views\DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf.pas',
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main in 'Presentation\Views\DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.pas',
-  DigitalSignatureSyncAutomation.Service.Client.Registrations in 'DigitalSignatureSyncAutomation.Service.Client.Registrations.pas';
+  DigitalSignatureSyncAutomation.Service.Client.Registrations in 'DigitalSignatureSyncAutomation.Service.Client.Registrations.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.Signatories.Intf in 'Domain\ValueObject\DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.Signatories.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.InputDocuments.Intf in 'Domain\ValueObject\DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.InputDocuments.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.Intf in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback in 'Presentation\Controller\DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Health in 'Presentation\Controller\DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Health.pas';
 
 begin
   try

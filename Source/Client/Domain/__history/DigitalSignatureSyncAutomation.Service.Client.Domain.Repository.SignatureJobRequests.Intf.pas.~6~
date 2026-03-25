@@ -1,0 +1,22 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.
+  SignatureJobRequests.Intf;
+
+interface
+
+uses
+  System.SysUtils;
+
+type
+
+  EignatureJobRequestsRepositoryException = class(Exception);
+
+  ISignatureJobRequestsRepository = interface(IInvokable)
+    ['{D60A7691-08F0-4BEB-B080-B7C91AF515CC}']
+
+    procedure Save(const PDFFile: ISignaturePDF; const Req: ISignatureRequests);
+    function New: ISignaturePDF;
+  end;
+
+implementation
+
+end.

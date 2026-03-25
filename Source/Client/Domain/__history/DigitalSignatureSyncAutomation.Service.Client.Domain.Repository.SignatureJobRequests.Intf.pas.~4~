@@ -1,0 +1,16 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.
+  SignatureJobRequests.Intf;
+
+interface
+
+type
+
+ISignatureJobRequestsRepositoryException = class(Exception);
+  ISignatureJobRequestsRepository = interface(IInvokable)
+    ['{D60A7691-08F0-4BEB-B080-B7C91AF515CC}']
+
+  end;
+
+implementation
+
+end.

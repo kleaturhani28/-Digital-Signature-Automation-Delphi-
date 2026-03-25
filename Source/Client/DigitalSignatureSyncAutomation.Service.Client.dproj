@@ -129,6 +129,13 @@
         <DCCReference Include="Presentation\Views\DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf.pas"/>
         <DCCReference Include="Presentation\Views\DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.pas"/>
         <DCCReference Include="DigitalSignatureSyncAutomation.Service.Client.Registrations.pas"/>
+        <DCCReference Include="Domain\ValueObject\DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.Signatories.Intf.pas"/>
+        <DCCReference Include="Domain\ValueObject\DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.InputDocuments.Intf.pas"/>
+        <DCCReference Include="Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.Intf.pas"/>
+        <DCCReference Include="Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.pas"/>
+        <DCCReference Include="Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.pas"/>
+        <DCCReference Include="Presentation\Controller\DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback.pas"/>
+        <DCCReference Include="Presentation\Controller\DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Health.pas"/>
         <None Include="Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateways.rcs"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
@@ -172,7 +179,7 @@
                         <Overwrite>true</Overwrite>
                     </Platform>
                 </DeployFile>
-                <DeployFile LocalName="..\Built\Win32\Debug\Services\DigitalSignatureSyncAutomation\DigitalSignatureSyncAutomation.Service.Client.exe" Configuration="Debug" Class="ProjectOutput">
+                <DeployFile LocalName="..\..\Built\Win32\Debug\Services\DigitalSignatureSyncAutomation\DigitalSignatureSyncAutomation.Service.Client.exe" Configuration="Debug" Class="ProjectOutput">
                     <Platform Name="Win32">
                         <RemoteName>DigitalSignatureSyncAutomation.Service.Client.exe</RemoteName>
                         <Overwrite>true</Overwrite>

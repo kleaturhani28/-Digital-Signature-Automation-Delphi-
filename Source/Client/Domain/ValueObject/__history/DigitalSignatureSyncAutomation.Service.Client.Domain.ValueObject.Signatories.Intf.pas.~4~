@@ -1,0 +1,62 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.
+  Signatories.Intf;
+
+interface
+
+uses
+  SysUtils;
+
+type
+  TSignatories = record
+  strict private
+    FUsername: string;
+    FPassword: string;
+  public
+    class operator Implicit(const Value: string): TFirmatari;
+    class operator Implicit(const Value: TFirmatari): string;
+    constructor Create(const AUsername, APassword: string);
+
+    property Username: string read FUsername;
+    property Password: string read FPassword;
+  end;
+
+implementation
+
+{ TFirmatari }
+
+constructor TFirmatari.Create(const AUsername, APassword: string);
+begin
+  if AUsername.IsEmpty or APassword.IsEmpty then
+    raise EArgumentException.Create('Username o Password vuoti');
+
+  FUsername := AUsername.Trim;
+  FPassword := APassword.Trim;
+end;
+
+class operator TFirmatari.Implicit(const Value: string): TFirmatari;
+var
+  CommaPos: Integer;
+  U, P: string;
+begin
+
+  if Value.IsEmpty then
+    raise Exception.Create('Firmatari è vuoto nel database.');
+
+  CommaPos := Pos(',', Value);
+  if CommaPos > 0 then
+  begin
+    U := Copy(Value, 1, CommaPos - 1).Trim;
+    P := Copy(Value, CommaPos + 1, MaxInt).Trim;
+
+    Result := TFirmatari.Create(U, P);
+  end
+  else
+    raise Exception.Create('Formato Firmatario non valido (manca la virgola).');
+end;
+
+class operator TFirmatari.Implicit(const Value: TFirmatari): string;
+begin
+  Result := Value.FUsername + ',' + Value.FPassword;
+end;
+
+end.

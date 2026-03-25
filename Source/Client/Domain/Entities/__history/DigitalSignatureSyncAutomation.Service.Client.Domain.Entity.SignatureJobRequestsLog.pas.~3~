@@ -1,0 +1,10 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+  SignatureJobRequestsLog;
+
+interface
+
+TYPE
+
+implementation
+
+end.

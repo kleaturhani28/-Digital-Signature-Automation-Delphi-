@@ -1,0 +1,200 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+  SignatureJobRequests;
+
+interface
+
+uses
+
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf;
+
+type
+
+  TSignatureJobRequests = class(TInterfacedObject, ISignatureJobRequests)
+  private
+    FID: Integer;
+    FDateIns: TDateTime;
+    FTipoApi: string;
+    FDateFirma: TDateTime;
+    FStato: Integer;
+    FFirmatari: TFirmatari;
+    FACTUAL_RUN: Integer;
+    FMAX_RUN: Integer;
+    FFileInput: string;
+    FExternalID: string;
+    FFamily: string;
+    FFidd: string;
+    FUpdateFields: string;
+
+  public
+    function DateFirma: TDateTime;
+    function DateIns: TDateTime;
+    function Firmatari: TFirmatari;
+    function ID: Integer;
+    function Stato: Integer;
+    function TipoApi: string;
+    function ACTUAL_RUN: Integer;
+    function MAX_RUN: Integer;
+    function FileInput: string;
+    function ExternalID: string;
+    function Family: string;
+    function Fidd: string;
+    function UpdateFields: string;
+
+    procedure SetExternalID(const Value: string);
+    procedure SetFileInput(const Value: string);
+    procedure SetDateFirma(const Value: TDateTime);
+    procedure SetDateIns(const Value: TDateTime);
+    procedure SetFirmatari(const Value: TFirmatari);
+    procedure SetID(const Value: Integer);
+    procedure SetStato(const Value: Integer);
+    procedure SetTipoApi(const Value: string);
+    procedure SetACTUAL_RUN(const Value: Integer);
+    procedure SetMAX_RUN(const Value: Integer);
+    procedure SetFamily(const Value: string);
+    procedure SetFidd(const Value: string);
+    procedure SetUpdateFields(const Value: string);
+
+    constructor Create;
+
+  end;
+
+implementation
+
+{ TSignatureJobRequests }
+
+function TSignatureJobRequests.ACTUAL_RUN: Integer;
+begin
+
+end;
+
+constructor TSignatureJobRequests.Create;
+begin
+
+end;
+
+function TSignatureJobRequests.DateFirma: TDateTime;
+begin
+
+end;
+
+function TSignatureJobRequests.DateIns: TDateTime;
+begin
+
+end;
+
+function TSignatureJobRequests.ExternalID: string;
+begin
+
+end;
+
+function TSignatureJobRequests.Family: string;
+begin
+
+end;
+
+function TSignatureJobRequests.Fidd: string;
+begin
+
+end;
+
+function TSignatureJobRequests.FileInput: string;
+begin
+
+end;
+
+function TSignatureJobRequests.Firmatari: TFirmatari;
+begin
+
+end;
+
+function TSignatureJobRequests.ID: Integer;
+begin
+
+end;
+
+function TSignatureJobRequests.MAX_RUN: Integer;
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetACTUAL_RUN(const Value: Integer);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetDateFirma(const Value: TDateTime);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetDateIns(const Value: TDateTime);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetExternalID(const Value: string);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetFamily(const Value: string);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetFidd(const Value: string);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetFileInput(const Value: string);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetFirmatari(const Value: TFirmatari);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetID(const Value: Integer);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetMAX_RUN(const Value: Integer);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetStato(const Value: Integer);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetTipoApi(const Value: string);
+begin
+
+end;
+
+procedure TSignatureJobRequests.SetUpdateFields(const Value: string);
+begin
+
+end;
+
+function TSignatureJobRequests.Stato: Integer;
+begin
+
+end;
+
+function TSignatureJobRequests.TipoApi: string;
+begin
+
+end;
+
+function TSignatureJobRequests.UpdateFields: string;
+begin
+
+end;
+
+end.

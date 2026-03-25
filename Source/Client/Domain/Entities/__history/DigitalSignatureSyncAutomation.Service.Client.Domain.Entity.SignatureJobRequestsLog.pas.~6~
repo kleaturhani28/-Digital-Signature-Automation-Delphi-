@@ -1,0 +1,37 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+  SignatureJobRequestsLog;
+
+interface
+
+uses
+
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+    SignatureJobRequestsLog.Intf;
+
+type
+
+  TSignatureJobRequestsLog = class(TInterfacedObject, ISignatureJobRequestsLog)
+  private
+    FDATE_RUN: TDateTime;
+    FERROR_CODE: string;
+    FERROR_MESSAGE: string;
+    FID: Integer;
+    FID_Signature_Requests: Integer;
+
+  public
+    function DATE_RUN: TDateTime;
+    function ERROR_CODE: string;
+    function ERROR_MESSAGE: string;
+    function ID: Integer;
+    function ID_Signature_Requests: Integer;
+
+    procedure SetDATE_RUN(const Value: TDateTime);
+    procedure SetERROR_CODE(const Value: string);
+    procedure SetERROR_MESSAGE(const Value: string);
+    procedure SetID(const Value: Integer);
+    procedure SetID_Signature_Requests(const Value: Integer);
+  end;
+
+implementation
+
+end.

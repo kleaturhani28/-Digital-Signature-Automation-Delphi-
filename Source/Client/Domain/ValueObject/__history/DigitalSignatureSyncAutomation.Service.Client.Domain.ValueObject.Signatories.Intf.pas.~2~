@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.Signatories.Intf;
+
+interface
+
+implementation
+
+end.

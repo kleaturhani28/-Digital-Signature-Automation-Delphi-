@@ -1,0 +1,45 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+  PDFFileSignature;
+
+interface
+
+uses
+
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
+    PDFFileSignature.Intf;
+
+type
+
+  TPDFFileSignature = class(TInterfacedObject, IPDFFileSignature)
+  private
+    FinputDocuments: string;
+    FcertificateUsername: string;
+    FcertificatePassword: string;
+    Ftitle: string;
+    Fdescription: string;
+    FsignatureType: string;
+   // Fcallback: Icallback;
+
+  public
+    function certificatePassword: string;
+    function certificateUsername: string;
+    function description: string;
+    function inputDocuments: string;
+    function signatureType: string;
+    function title: string;
+    //function callback: Icallback;
+
+    // procedure Setcallback(const Value: Icallback);
+    procedure SetCertificatePassword(const Value: string);
+    procedure SetCertificateUsername(const Value: string);
+    procedure SetDescription(const Value: string);
+    procedure SetinputDocuments(const Value: string);
+    procedure SetSignatureType(const Value: string);
+    procedure SetTitle(const Value: string);
+
+    constructor Create;
+  end;
+
+implementation
+
+end.

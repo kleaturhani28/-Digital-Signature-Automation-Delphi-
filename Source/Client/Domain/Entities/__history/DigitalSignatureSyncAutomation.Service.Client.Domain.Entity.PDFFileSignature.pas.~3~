@@ -1,0 +1,17 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature;
+
+interface
+
+uses
+
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf;
+
+type
+
+  TPDFFileSignature = class(TInterfacedObject, IPDFFileSignature)
+
+  end;
+
+implementation
+
+end.

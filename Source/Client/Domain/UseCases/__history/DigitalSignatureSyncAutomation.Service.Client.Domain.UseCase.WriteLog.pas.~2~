@@ -1,0 +1,39 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog;
+
+interface
+
+uses
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequestsLog.Intf;
+
+type
+  TWriteLogUseCase = class(TInterfacedObject, IWriteLogUseCase)
+  private
+    FWriteLogRepository: ISignatureJobRequestsLogRepository;
+  public
+    procedure Run(const Value: ISignatureJobRequestsLog);
+
+    constructor Create(
+      const WriteLogRepository: ISignatureRequestsLogRepository
+      );
+  end;
+
+implementation
+
+constructor TWriteLogUseCase.Create(
+  const WriteLogRepository: ISignatureRequestsLogRepository
+  );
+begin
+  inherited Create;
+  FWriteLogRepository := Utilities.CheckNotNullAndSet<ISignatureRequestsLogRepository>(WriteLogRepository, 'WriteLogRepository');
+end;
+
+procedure TWriteLogUseCase.Run(const Value: ISignatureRequestsLog);
+begin
+  Utilities.CheckNotNullAndSet<ISignatureRequestsLog>(Value, 'Value');
+
+  FWriteLogRepository.Store(Value);
+end;
+
+
+end.

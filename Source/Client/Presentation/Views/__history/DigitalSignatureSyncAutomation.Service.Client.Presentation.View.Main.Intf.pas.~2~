@@ -1,0 +1,14 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf;
+
+interface
+
+type
+
+  IMainView = interface(IInvokable)
+    ['{174762D7-4577-4C3D-A426-CA82786A83A4}']
+    procedure Show;
+  end;
+
+implementation
+
+end.

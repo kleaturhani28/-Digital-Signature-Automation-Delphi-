@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog;
+
+interface
+
+implementation
+
+end.
