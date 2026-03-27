@@ -6,7 +6,9 @@ uses
   Fido.DesignPatterns.Observer.Intf,
   Fido.DesignPatterns.Observer.Notification.Intf,
   Fido.Utilities,
-  SysUtils;
+  SysUtils,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.Intf;
 
 type
   TMainView = class(TInterfacedObject, IMainView, IObserver)
@@ -15,8 +17,7 @@ type
     procedure InitGui;
   public
     procedure Show;
-    procedure Notify(const Sender: IInterface;
-      const Notification: INotification);
+    procedure Notify(const Sender: IInterface; const Notification: INotification);
     constructor Create(const ViewModel: IMainViewModel); reintroduce;
     destructor Destroy; override;
   end;
@@ -43,8 +44,7 @@ begin
 
 end;
 
-procedure TMainView.Notify(const Sender: IInterface;
-  const Notification: INotification);
+procedure TMainView.Notify(const Sender: IInterface; const Notification: INotification);
 begin
   //
 end;

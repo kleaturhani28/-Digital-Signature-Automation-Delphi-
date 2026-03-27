@@ -136,6 +136,13 @@
         <DCCReference Include="Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.pas"/>
         <DCCReference Include="Presentation\Controller\DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback.pas"/>
         <DCCReference Include="Presentation\Controller\DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Health.pas"/>
+        <DCCReference Include="..\Shared\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations.pas"/>
+        <DCCReference Include="..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine.pas"/>
+        <DCCReference Include="..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Types.pas"/>
+        <DCCReference Include="..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Utils.pas"/>
+        <DCCReference Include="..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas"/>
+        <DCCReference Include="C:\LibrariesDelphi\klethings\Fido.CommandLine.Intf.pas"/>
+        <DCCReference Include="C:\LibrariesDelphi\klethings\Fido.CommandLine.pas"/>
         <None Include="Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateways.rcs"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
@@ -160,7 +167,6 @@
                 <Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dcloffice2k290.bpl">Microsoft Office 2000 Sample Automation Server Wrapper Components</Excluded_Packages>
                     <Excluded_Packages Name="$(BDSBIN)\dclofficexp290.bpl">Microsoft Office XP Sample Automation Server Wrapper Components</Excluded_Packages>
-                    <Excluded_Packages Name="C:\Program Files (x86)\ProsysOPC\Sentrol770DC120Eval\bin\SentrolStdIBX290.bpl">Prosys Sentrol IB Express Storage</Excluded_Packages>
                 </Excluded_Packages>
             </Delphi.Personality>
             <Deployment Version="4">

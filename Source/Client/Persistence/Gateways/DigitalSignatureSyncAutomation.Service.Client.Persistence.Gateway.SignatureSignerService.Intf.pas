@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.
-  SignatureSignerService.Intf;
+unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf;
 
 interface
 
@@ -12,7 +11,8 @@ uses
   Fido.Http.Types,
   Classes,
   Spring,
-  Spring.Collections;
+  Spring.Collections,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Utils;
 
 type
   Icallback = interface(IInvokable)
@@ -48,18 +48,23 @@ type
     function inputDocuments: string;
     function callback: Icallback;
 
-    constructor Create(inputDocuments: string; certificateUsername: string;
-      certificatePassword: string; title: string; description: string;
-      signatureType: string; callback: Icallback);
+    constructor Create(
+        inputDocuments: string;
+        certificateUsername: string;
+        certificatePassword: string;
+        title: string;
+        description: string;
+        signatureType: string;
+        callback: Icallback
+    );
   end;
 
-  ISignatureOpenAPIInsertApiConfiguration = interface
-    (IClientVirtualApiConfiguration)
+  ISignatureOpenAPIInsertApiConfiguration = interface(IClientVirtualApiConfiguration)
     ['{6971B8DD-CE9C-44CC-A6A9-3134AE8065E5}']
   end;
 
-  TSignatureOpenAPIInsertApiConfiguration = class
-    (TActiveVirtualApiConfiguration, ISignatureOpenAPIInsertApiConfiguration)
+  TSignatureOpenAPIInsertApiConfiguration =
+      class(TActiveVirtualApiConfiguration, ISignatureOpenAPIInsertApiConfiguration)
   public
     procedure CallBegins(const Call: TClientVirtualApiCall); override;
   end;
@@ -75,8 +80,7 @@ implementation
 
 { TSignatureOpenAPIInsertApiConfiguration }
 
-procedure TSignatureOpenAPIInsertApiConfiguration.CallBegins
-  (const Call: TClientVirtualApiCall);
+procedure TSignatureOpenAPIInsertApiConfiguration.CallBegins(const Call: TClientVirtualApiCall);
 var
   Token: string;
 begin
@@ -86,9 +90,15 @@ end;
 
 { TSignaturePDFDTO }
 
-constructor TSignaturePDFDTO.Create(inputDocuments: string;
-  certificateUsername: string; certificatePassword: string; title: string;
-  description: string; signatureType: string; callback: Icallback);
+constructor TSignaturePDFDTO.Create(
+    inputDocuments: string;
+    certificateUsername: string;
+    certificatePassword: string;
+    title: string;
+    description: string;
+    signatureType: string;
+    callback: Icallback
+);
 begin
   FinputDocuments := inputDocuments;
   FcertificateUsername := certificateUsername;

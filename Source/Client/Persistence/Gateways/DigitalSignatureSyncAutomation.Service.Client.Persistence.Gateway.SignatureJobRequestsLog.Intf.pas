@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.
-  SignatureJobRequestsLog.Intf;
+unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf;
 
 interface
 
@@ -12,23 +11,24 @@ uses
 
 type
 
-  [Statement(stScalarQuery,
-    'OPENAPIDOCSIGN_SERVICE_CLIENT_SIGNATUREREQUESTSLOGLASTIDQUERY')]
-  ISignatureRequestsLogLastIdQuery = interface(IVirtualStatement)
-    ['{C8EA99CD-DF08-458B-B1AD-485798BD987E}']
+  [Statement(stScalarQuery, 'DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLOGLASTIDQUERY')]
+  ISignatureJobRequestsLogLastIdQuery = interface(IVirtualStatement)
+    ['{0251BEA9-D941-4A1A-AA14-BC5210CC7B97}']
     function Open: Integer;
   end;
 
-  [Statement(stCommand,
-    'OPENAPIDOCSIGN_SERVICE_CLIEN_INSERTSIGNATUREREQUESTSLOGCOMMAND')]
-  IInsertSignatureRequestsLogCommand = interface(IVirtualStatement)
-    ['{1BC25FD5-7332-4E85-8D3C-0DF664C4C6F4}']
+  [Statement(stCommand, 'DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_INSERTSIGNATUREJOBREQUESTSLOGCOMMAND')]
+  IInsertSignatureJobRequestsLogCommand = interface(IVirtualStatement)
+    ['{586BEC93-09B8-49AB-AD35-B5E0F987BCC9}']
     function Execute(
 {$IFDEF SQLITE}
-      const ID: Integer;
+        const id: Integer;
 {$ENDIF}
-      const ERROR_CODE: string; const ERROR_MESSAGE: string;
-      const DATE_RUN: string; const ID_Signature_Requests: Integer): Integer;
+        const code: string;
+        const &message: string;
+        const level: string;
+        const job_id: Integer
+    ): Integer;
   end;
 
 implementation

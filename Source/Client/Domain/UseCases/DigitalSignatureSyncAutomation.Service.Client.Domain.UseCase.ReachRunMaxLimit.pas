@@ -6,7 +6,11 @@ uses
 
   DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf,
-  Spring.Logging;
+  Spring.Logging,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf,
+  Fido.Utilities,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf,
+  Spring;
 
 type
   TReachRunMaxLimitUseCase = class(TInterfacedObject, IReachRunMaxLimitUseCase)
@@ -15,38 +19,33 @@ type
     FLogger: ILogger;
 
   public
-    function Run(var Entity: ISignatureRequests): Boolean;
+    function Run(var Entity: ISignatureJobRequests): Boolean;
 
-    constructor Create(
-      const Logger: ILogger;
-      const Repository: ISignatureRequestsRepository
-      ); reintroduce;
+    constructor Create(const Logger: ILogger; const Repository: ISignatureJobRequestsRepository); reintroduce;
   end;
 
 implementation
 
-constructor TReachRunMaxLimitUseCase.Create(
-  const Logger: ILogger;
-  const Repository: ISignatureRequestsRepository
-  );
+constructor TReachRunMaxLimitUseCase.Create(const Logger: ILogger; const Repository: ISignatureJobRequestsRepository);
 begin
   inherited Create;
   FLogger := Utilities.CheckNotNullAndSet(Logger, 'Logger');
   FRepository := Utilities.CheckNotNullAndSet(Repository, 'Repository');
 end;
 
-function TReachRunMaxLimitUseCase.Run(var Entity: ISignatureRequests): Boolean;
+function TReachRunMaxLimitUseCase.Run(var Entity: ISignatureJobRequests): Boolean;
 var
-  EntityLog: ISignatureRequestsLog;
+  EntityLog: ISignatureJobRequestsLog;
 begin
   Guard.CheckNotNull(Entity, 'SignatureRequests');
 
-  Result := (Entity.MAX_RUN <> 0) and (Entity.MAX_RUN = Entity.ACTUAL_RUN);
+  Result := (Entity.max_attempts <> 0);
+  // and (Entity.max_attempts = Entity.ACTUAL_RUN);
 
   if Result then
     Exit;
 
-  Entity.SetACTUAL_RUN(Entity.ACTUAL_RUN + 1);
+  //  Entity.SetACTUAL_RUN(Entity.ACTUAL_RUN + 1);
   FRepository.Update(Entity);
 
 end;

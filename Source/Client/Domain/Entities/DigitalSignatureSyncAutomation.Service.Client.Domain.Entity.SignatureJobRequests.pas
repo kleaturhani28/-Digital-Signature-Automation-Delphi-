@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
-  SignatureJobRequests;
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests;
 
 interface
 
@@ -13,48 +12,36 @@ type
 
   TSignatureJobRequests = class(TInterfacedObject, ISignatureJobRequests)
   private
-    FID: Integer;
-    FDateIns: TDateTime;
-    FTipoApi: string;
-    FDateFirma: TDateTime;
-    FStato: Integer;
-    FFirmatari: TSignatories;
-    FACTUAL_RUN: Integer;
-    FMAX_RUN: Integer;
-    FFileInput: string;
-    FExternalID: string;
-    FFamily: string;
-    FFidd: string;
-    FUpdateFields: string;
+    Fattemps: Integer;
+    Fcreated_at: TDateTime;
+    Fid: Integer;
+    Flast_error: string;
+    Fmax_attempts: Integer;
+    Fsigned_at: TDateTime;
+    Fsigned_path: string;
+    Fsourcepath: string;
+    Fstatus: TSignatureJobRequestsStatus;
 
   public
-    function DateFirma: TDateTime;
-    function DateIns: TDateTime;
-    function Firmatari: TSignatories;
-    function ID: Integer;
-    function Stato: Integer;
-    function TipoApi: string;
-    function ACTUAL_RUN: Integer;
-    function MAX_RUN: Integer;
-    function FileInput: string;
-    function ExternalID: string;
-    function Family: string;
-    function Fidd: string;
-    function UpdateFields: string;
+    function attempts: integer;
+    function created_at: TDateTime;
+    function id: Integer;
+    function last_error: string;
+    function max_attempts: integer;
+    function signed_at: TDateTime;
+    function signed_path: string;
+    function sourcepath: string;
+    function status: TSignatureJobRequestsStatus;
 
-    procedure SetExternalID(const Value: string);
-    procedure SetFileInput(const Value: string);
-    procedure SetDateFirma(const Value: TDateTime);
-    procedure SetDateIns(const Value: TDateTime);
-    procedure SetFirmatari(const Value: TSignatories);
-    procedure SetID(const Value: Integer);
-    procedure SetStato(const Value: Integer);
-    procedure SetTipoApi(const Value: string);
-    procedure SetACTUAL_RUN(const Value: Integer);
-    procedure SetMAX_RUN(const Value: Integer);
-    procedure SetFamily(const Value: string);
-    procedure SetFidd(const Value: string);
-    procedure SetUpdateFields(const Value: string);
+    procedure Setattempts(const Value: Integer);
+    procedure Setcreated_at(const Value: TDateTime);
+    procedure Setid(const Value: Integer);
+    procedure Setlast_error(const Value: string);
+    procedure Setmax_attempts(const Value: integer);
+    procedure Setsigned_at(const Value: TDateTime);
+    procedure Setsigned_path(const Value: string);
+    procedure Setsourcepath(const Value: string);
+    procedure Setstatus(const Value: TSignatureJobRequestsStatus);
 
     constructor Create;
 
@@ -67,143 +54,103 @@ implementation
 constructor TSignatureJobRequests.Create;
 begin
   inherited Create;
-  FID := -1;
-  FDateIns := Now;
-  FTipoApi := 'Interno';
-  FDateFirma := 0;
-  FStato := 0;
-  FMAX_RUN := 0;
-  FACTUAL_RUN := 0;
+
+  Fattemps := 0;
+  Fcreated_at := Now;
+  Fid := -1;
+  Fmax_attempts := 0;
+  Fsigned_at := 0;;
+  Fstatus := TSignatureJobRequestsStatus.sjrsPending;
 end;
 
-function TSignatureJobRequests.ACTUAL_RUN: Integer;
+function TSignatureJobRequests.attempts: integer;
 begin
-  Result := FACTUAL_RUN;
+  result := Fattemps;
 end;
 
-function TSignatureJobRequests.DateFirma: TDateTime;
+function TSignatureJobRequests.created_at: TDateTime;
 begin
-  Result := FDateFirma;
+  result := Fcreated_at;
 end;
 
-function TSignatureJobRequests.DateIns: TDateTime;
+function TSignatureJobRequests.id: Integer;
 begin
-  Result := FDateIns;
+  result := Fid;
 end;
 
-function TSignatureJobRequests.ExternalID: string;
+function TSignatureJobRequests.last_error: string;
 begin
-  Result := FExternalID;
+  result := Flast_error;
 end;
 
-function TSignatureJobRequests.FileInput: string;
+function TSignatureJobRequests.max_attempts: integer;
 begin
-  Result := FFileInput;
+  result := Fmax_attempts;
 end;
 
-function TSignatureJobRequests.Firmatari: TSignatories;
+procedure TSignatureJobRequests.Setattempts(const Value: Integer);
 begin
-  Result := FFirmatari;
+  Fmax_attempts := Value;
 end;
 
-function TSignatureJobRequests.ID: Integer;
+procedure TSignatureJobRequests.Setcreated_at(const Value: TDateTime);
 begin
-  Result := FID;
+  Fcreated_at := Value;
 end;
 
-function TSignatureJobRequests.MAX_RUN: Integer;
+procedure TSignatureJobRequests.Setid(const Value: Integer);
 begin
-  Result := FMAX_RUN;
+  Fid := Value;
 end;
 
-procedure TSignatureJobRequests.SetACTUAL_RUN(const Value: Integer);
+procedure TSignatureJobRequests.Setlast_error(const Value: string);
 begin
-  FACTUAL_RUN := Value;
+  Flast_error := Value;
 end;
 
-procedure TSignatureJobRequests.SetDateFirma(const Value: TDateTime);
+procedure TSignatureJobRequests.Setmax_attempts(const Value: integer);
 begin
-  FDateFirma := Value;
+  Fmax_attempts := Value;
 end;
 
-procedure TSignatureJobRequests.SetDateIns(const Value: TDateTime);
+procedure TSignatureJobRequests.Setsigned_at(const Value: TDateTime);
 begin
-  FDateIns := Value;
+  Fsigned_at := Value;
 end;
 
-procedure TSignatureJobRequests.SetExternalID(const Value: string);
+procedure TSignatureJobRequests.Setsigned_path(const Value: string);
 begin
-  FExternalID := Value;
+  Fsigned_path := Value;
 end;
 
-procedure TSignatureJobRequests.SetFileInput(const Value: string);
+procedure TSignatureJobRequests.Setsourcepath(const Value: string);
 begin
-  FFileInput := Value;
+  Fsourcepath := Value;
 end;
 
-procedure TSignatureJobRequests.SetFirmatari(const Value: TSignatories);
+procedure TSignatureJobRequests.Setstatus(const Value: TSignatureJobRequestsStatus);
 begin
-  FFirmatari := Value;
+  Fstatus := Value;
 end;
 
-procedure TSignatureJobRequests.SetID(const Value: Integer);
+function TSignatureJobRequests.signed_at: TDateTime;
 begin
-  FID := Value;
+  result := Fsigned_at;
 end;
 
-procedure TSignatureJobRequests.SetMAX_RUN(const Value: Integer);
+function TSignatureJobRequests.signed_path: string;
 begin
-  FMAX_RUN := Value;
+  result := Fsigned_path;
 end;
 
-procedure TSignatureJobRequests.SetStato(const Value: Integer);
+function TSignatureJobRequests.sourcepath: string;
 begin
-  FStato := Value;
+  result := Fsourcepath;
 end;
 
-procedure TSignatureJobRequests.SetTipoApi(const Value: string);
+function TSignatureJobRequests.status: TSignatureJobRequestsStatus;
 begin
-  FTipoApi := Value;
-end;
-
-function TSignatureJobRequests.Stato: Integer;
-begin
-  Result := FStato;
-end;
-
-function TSignatureJobRequests.TipoApi: string;
-begin
-  Result := FTipoApi;
-end;
-
-function TSignatureJobRequests.Family: string;
-begin
-  Result := FFamily;
-end;
-
-function TSignatureJobRequests.Fidd: string;
-begin
-  Result := FFidd;
-end;
-
-procedure TSignatureJobRequests.SetFamily(const Value: string);
-begin
-  FFamily := Value;
-end;
-
-procedure TSignatureJobRequests.SetFidd(const Value: string);
-begin
-  FFidd := Value;
-end;
-
-procedure TSignatureJobRequests.SetUpdateFields(const Value: string);
-begin
-  FUpdateFields := Value;
-end;
-
-function TSignatureJobRequests.UpdateFields: string;
-begin
-  Result := FUpdateFields;
+  result := Fstatus;
 end;
 
 end.

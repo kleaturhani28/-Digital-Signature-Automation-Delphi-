@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.
-  SignatureSignerService;
+unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureSignerService;
 
 interface
 
@@ -19,69 +18,70 @@ uses
   NetEncoding,
   System.Generics.Collections,
   System.Net.HttpClient,
-  OpenAPIDocSign.Service.Client.Shared.CommandLine,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine,
   Fido.Collections,
   IOUtils,
   Windows,
   System.Net.URLClient,
   REST.JSON,
-  Fido.JSON.Marshalling;
+  Fido.JSON.Marshalling,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureSignerService.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.ValueObject.InputDocuments.Intf;
 
 type
-  TSignatureSignerServiceRepository = class(TInterfacedObject,
-    ISignatureSignerServiceRepository)
-  private const
-    MaxRetries = 3;
-    RetryInterval = 250;
+  TSignatureSignerServiceRepository = class(TInterfacedObject, ISignatureSignerServiceRepository)
+  private
+    const
+      MaxRetries = 3;
+      RetryInterval = 250;
   private
     FLogger: ILogger;
-    FSignatureOpenAPIInsertCommandApi: ISignatureOpenAPIInsertCommandApi;
-    FSignatureRequestsFactory: Func<ISignatureRequests>;
-    FSignaturePDFFactory: Func<ISignaturePDF>;
+    //  FSignatureOpenAPIInsertCommandApi: ISignatureOpenAPIInsertCommandApi;
+    FSignatureJobRequestsFactory: Func<ISignatureJobRequests>;
+    FSignaturePDFFactory: Func<IPDFFileSignature>;
     FConfigOptions: IConfigOptions;
-    FRepository: ISignatureRequestsRepository;
+    FRepository: ISignatureJobRequestsRepository;
   public
-    function New: ISignaturePDF;
-    procedure Save(const PDFFile: ISignaturePDF; const Req: ISignatureRequests);
+    function New: IPDFFileSignature;
+    procedure Save(const PDFFile: IPDFFileSignature; const Req: ISignatureJobRequests);
 
-    constructor Create(const SignatureOpenAPIInsertCommandApi
-      : ISignatureOpenAPIInsertCommandApi;
-      const SignatureRequestsFactory: Func<ISignatureRequests>;
-      const SignaturePDFFactory: Func<ISignaturePDF>;
-      const ConfigOptions: IConfigOptions; const Logger: ILogger;
-      const Repository: ISignatureRequestsRepository);
+    constructor Create(
+        // const SignatureOpenAPIInsertCommandApi: ISignatureOpenAPIInsertCommandApi;
+        const SignatureJobRequestsFactory: Func<ISignatureJobRequests>;
+        const SignaturePDFFactory: Func<IPDFFileSignature>;
+        const ConfigOptions: IConfigOptions;
+        const Repository: ISignatureJobRequestsRepository
+    );
   end;
 
 implementation
 
-constructor TSignatureOpenAPIRepository.Create
-  (const SignatureOpenAPIInsertCommandApi: ISignatureOpenAPIInsertCommandApi;
-  const SignatureRequestsFactory: Func<ISignatureRequests>;
-  const SignaturePDFFactory: Func<ISignaturePDF>;
-  const ConfigOptions: IConfigOptions; const Logger: ILogger;
-  const Repository: ISignatureRequestsRepository);
+constructor TSignatureSignerServiceRepository.Create(
+    // const SignatureOpenAPIInsertCommandApi: ISignatureOpenAPIInsertCommandApi;
+    const SignatureJobRequestsFactory: Func<ISignatureJobRequests>;
+    const SignaturePDFFactory: Func<IPDFFileSignature>;
+    const ConfigOptions: IConfigOptions;
+    const Repository: ISignatureJobRequestsRepository
+);
 begin
   inherited Create;
-  FLogger := Utilities.CheckNotNullAndSet(Logger, 'Logger');
-  FSignatureOpenAPIInsertCommandApi := Utilities.CheckNotNullAndSet
-    (SignatureOpenAPIInsertCommandApi, 'SignatureOpenAPIInsertCommandApi');
-  FSignatureRequestsFactory := Utilities.CheckNotNullAndSet < Func <
-    ISignatureRequests >> (SignatureRequestsFactory,
-    'SignatureRequestsFactory');
-  FSignaturePDFFactory := Utilities.CheckNotNullAndSet < Func < ISignaturePDF >>
-    (SignaturePDFFactory, 'SignaturePDFFactory');
-  FConfigOptions := Utilities.CheckNotNullAndSet(ConfigOptions,
-    'ConfigOptions');
+  //  FSignatureRequestsFactory :=
+  //     Utilities.CheckNotNullAndSet<Func<ISignatureRequests>>(SignatureRequestsFactory, 'SignatureRequestsFactory');
+  FSignaturePDFFactory :=
+      Utilities.CheckNotNullAndSet<Func<IPDFFileSignature>>(SignaturePDFFactory, 'SignaturePDFFactory');
+  FConfigOptions := Utilities.CheckNotNullAndSet(ConfigOptions, 'ConfigOptions');
   FRepository := Utilities.CheckNotNullAndSet(Repository, 'Repository');
 end;
 
-function TSignatureOpenAPIRepository.New: ISignaturePDF;
+function TSignatureSignerServiceRepository.New: IPDFFileSignature;
 begin
   Result := FSignaturePDFFactory();
 end;
 
-procedure TSignatureOpenAPIRepository.Save(const PDFFile: ISignaturePDF;
-  const Req: ISignatureRequests);
+procedure TSignatureSignerServiceRepository.Save(const PDFFile: IPDFFileSignature; const Req: ISignatureJobRequests);
 var
   CertificateUsername: string;
   CertificatePassword: string;
@@ -90,24 +90,32 @@ var
   DataObj: TJSONObject;
   IdValue: string;
   JsonStr: string;
-  SignatureRequestsConcrete: ISignatureRequests;
+  SignatureRequestsConcrete: ISignatureJobRequests;
 begin
 
-  CertificateUsername := Req.Firmatari.Username;
-  CertificatePassword := Req.Firmatari.Password;
+  //  CertificateUsername := Req.Firmatari.Username;
+  //  CertificatePassword := Req.Firmatari.Password;
 
-  Payload := TInputDocument.FileToBase64Payload(Req.FileInput);
+  Payload := TInputDocument.FileToBase64Payload(Req.sourcepath);
 
   try
 
-    JsonStr := FSignatureOpenAPIInsertCommandApi.Execute
-      (TSignaturePDFDTO.Create(Payload, CertificateUsername,
-      CertificatePassword, PDFFile.Title, PDFFile.Description,
-      PDFFile.SignatureType, PDFFile.Callback));
-
-    JsonObject := TJSONObject.ParseJSONValue(JsonStr) as TJSONObject;
-    if not Assigned(JsonObject) then
-      raise Exception.Create('JSON non valido');
+    //    JsonStr :=
+    //        FSignatureOpenAPIInsertCommandApi.Execute(
+    //            TSignaturePDFDTO.Create(
+    //                Payload,
+    //                CertificateUsername,
+    //                CertificatePassword,
+    //                PDFFile.Title,
+    //                PDFFile.Description,
+    //                PDFFile.SignatureType,
+    //                PDFFile.Callback
+    //            )
+    //        );
+    //
+    //    JsonObject := TJSONObject.ParseJSONValue(JsonStr) as TJSONObject;
+    //    if not Assigned(JsonObject) then
+    //      raise Exception.Create('JSON non valido');
 
     try
       DataObj := JsonObject.GetValue('data') as TJSONObject;
@@ -117,8 +125,8 @@ begin
       IdValue := DataObj.GetValue<string>('id');
 
       SignatureRequestsConcrete := Req;
-      SignatureRequestsConcrete.SetExternalID(IdValue);
-      SignatureRequestsConcrete.SetDateFirma(Now);
+      //      SignatureRequestsConcrete.SetExternalID(IdValue);
+      //      SignatureRequestsConcrete.SetDateFirma(Now);
       FRepository.Update(SignatureRequestsConcrete);
 
     finally
@@ -126,11 +134,9 @@ begin
     end;
 
   except
-    on E: Exception do
-    begin
-      raise ESignatureOpenAPIRepository.CreateFmt
-        ('Error sending data to e-signature: %s (%s)',
-        [E.Message, E.ClassName]);
+    on E: Exception do begin
+      raise ESignatureSignerServiceRepositoryException
+          .CreateFmt('Error sending data to e-signature: %s (%s)', [E.Message, E.ClassName]);
     end;
   end;
 end;

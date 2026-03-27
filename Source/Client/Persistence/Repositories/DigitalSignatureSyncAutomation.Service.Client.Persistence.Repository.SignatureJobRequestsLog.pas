@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.
-  SignatureJobRequestsLog;
+unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequestsLog;
 
 interface
 
@@ -8,55 +7,59 @@ uses
   Fido.Utilities,
   DateUtils,
   SysUtils,
-  Fido.Mappers;
+  Fido.Mappers,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequestsLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf;
 
 type
-  TSignatureJobRequestsLogRepository = class(TInterfacedObject,
-    ISignatureJobRequestsLogRepository)
+  TSignatureJobRequestsLogRepository = class(TInterfacedObject, ISignatureJobRequestsLogRepository)
   private
-    FSignatureRequestsLogLastIdQuery: ISignatureRequestsLogLastIdQuery;
-    FInsertSignatureRequestsLogCommand: IInsertSignatureRequestsLogCommand;
-    FSignatureRequestsLogListFactory: Func<ISignatureRequestsLog>;
+    FSignatureJobRequestsLogLastIdQuery: ISignatureJobRequestsLogLastIdQuery;
+    FInsertSignatureJobRequestsLogCommand: IInsertSignatureJobRequestsLogCommand;
+    FSignatureJobRequestsLogListFactory: Func<ISignatureJobRequestsLog>;
   public
-    function New: ISignatureRequestsLog;
-    function Store(const Value: ISignatureRequestsLog): ISignatureRequestsLog;
+    function New: ISignatureJobRequestsLog;
+    function Store(const Value: ISignatureJobRequestsLog): ISignatureJobRequestsLog;
 
-    constructor Create(const SignatureRequestsLogListFactory
-      : Func<ISignatureRequestsLog>; const SignatureRequestsLogLastIdQuery
-      : ISignatureRequestsLogLastIdQuery;
-      const InsertSignatureRequestsLogCommand
-      : IInsertSignatureRequestsLogCommand);
+    constructor Create(
+        const SignatureJobRequestsLogListFactory: Func<ISignatureJobRequestsLog>;
+        const SignatureJobRequestsLogLastIdQuery: ISignatureJobRequestsLogLastIdQuery;
+        const InsertJobSignatureRequestsLogCommand: IInsertSignatureJobRequestsLogCommand
+    );
   end;
 
 implementation
 
-constructor TSignatureRequestsLogRepository.Create
-  (const SignatureRequestsLogListFactory: Func<ISignatureRequestsLog>;
-  const SignatureRequestsLogLastIdQuery: ISignatureRequestsLogLastIdQuery;
-  const InsertSignatureRequestsLogCommand: IInsertSignatureRequestsLogCommand);
+constructor TSignatureJobRequestsLogRepository.Create(
+    const SignatureJobRequestsLogListFactory: Func<ISignatureJobRequestsLog>;
+    const SignatureJobRequestsLogLastIdQuery: ISignatureJobRequestsLogLastIdQuery;
+    const InsertJobSignatureRequestsLogCommand: IInsertSignatureJobRequestsLogCommand
+);
 begin
   inherited Create;
-  FSignatureRequestsLogListFactory := Utilities.CheckNotNullAndSet < Func <
-    ISignatureRequestsLog >> (SignatureRequestsLogListFactory,
-    'SignatureRequestsLogListFactory');
-  FSignatureRequestsLogLastIdQuery := Utilities.CheckNotNullAndSet
-    (SignatureRequestsLogLastIdQuery, 'SignatureRequestsLogLastIdQuery');
-  FInsertSignatureRequestsLogCommand := Utilities.CheckNotNullAndSet
-    (InsertSignatureRequestsLogCommand, 'InsertSignatureRequestsLogCommand');
+  FSignatureJobRequestsLogListFactory :=
+      Utilities.CheckNotNullAndSet<Func<ISignatureJobRequestsLog>>(
+          SignatureJobRequestsLogListFactory,
+          'SignatureJobRequestsLogListFactory'
+      );
+  FSignatureJobRequestsLogLastIdQuery :=
+      Utilities.CheckNotNullAndSet(SignatureJobRequestsLogLastIdQuery, 'SignatureJobRequestsLogLastIdQuery');
+  FInsertSignatureJobRequestsLogCommand :=
+      Utilities.CheckNotNullAndSet(InsertJobSignatureRequestsLogCommand, 'InsertJobSignatureRequestsLogCommand');
 end;
 
-function TSignatureRequestsLogRepository.New: ISignatureRequestsLog;
+function TSignatureJobRequestsLogRepository.New: ISignatureJobRequestsLog;
 begin
-  Result := FSignatureRequestsLogListFactory();
+  Result := FSignatureJobRequestsLogListFactory();
 end;
 
-function TSignatureRequestsLogRepository.Store(const Value
-  : ISignatureRequestsLog): ISignatureRequestsLog;
+function TSignatureJobRequestsLogRepository.Store(const Value: ISignatureJobRequestsLog): ISignatureJobRequestsLog;
 var
 {$IFDEF SQLITE}
   NewID: Integer;
 {$ENDIF}
-  NewSignatureRequestsLog: ISignatureRequestsLog;
+  NewSignatureRequestsLog: ISignatureJobRequestsLog;
 begin
   Guard.CheckNotNull(Value, 'SignatureRequestsLog is nil');
 
@@ -64,44 +67,32 @@ begin
   NewID := FSignatureRequestsLogLastIdQuery.Open;
 {$ENDIF}
   try
-    if FInsertSignatureRequestsLogCommand.Execute(
+    if FInsertSignatureJobRequestsLogCommand.Execute(
 {$IFDEF SQLITE}
-      NewID,
+            NewID,
 {$ENDIF}
-      Value.ERROR_CODE, Value.ERROR_MESSAGE, DateToISO8601(Value.DATE_RUN),
-      Value.ID_Signature_Requests) <= 0 then
-      raise ESignatureRequestsLogRepositoryException.CreateFmt
-        ('Failed to insert log with ID %d', [Value.ID]);
+            Value.code,
+            Value.message,
+            Value.level,
+            Value.job_id)
+        <= 0 then
+      raise ESignatureJobRequestsLogRepositoryException.CreateFmt('Failed to insert log with ID %d', [Value.ID]);
 
   except
     on E: Exception do
-      raise ESignatureRequestsLogRepositoryException.CreateFmt
-        ('Database error adding log code with ID: %d (%s)',
-        [Value.ID, E.Message]);
+      raise ESignatureJobRequestsLogRepositoryException
+          .CreateFmt('Database error adding log code with ID: %d (%s)', [Value.ID, E.Message]);
   end;
-  NewSignatureRequestsLog := FSignatureRequestsLogListFactory();
+  NewSignatureRequestsLog := FSignatureJobRequestsLogListFactory();
 {$IFDEF SQLITE}
   NewSignatureRequestsLog.SetID(NewID);
 {$ENDIF}
-  NewSignatureRequestsLog.SetERROR_CODE(Value.ERROR_CODE);
-  NewSignatureRequestsLog.SetERROR_MESSAGE(Value.ERROR_MESSAGE);
-  NewSignatureRequestsLog.SetDATE_RUN(Value.DATE_RUN);
-  NewSignatureRequestsLog.SetID_Signature_Requests(Value.ID_Signature_Requests);
+  NewSignatureRequestsLog.Setcode(Value.code);
+  NewSignatureRequestsLog.Setmessage(Value.message);
+  NewSignatureRequestsLog.Setlevel(Value.level);
+  NewSignatureRequestsLog.Setjob_id(Value.job_id);
 
   Result := NewSignatureRequestsLog;
 end;
-
-initialization
-
-Mappers.RegisterMapper<ISignatureRequestsLogDTO, ISignatureRequestsLog>(
-  procedure(const Source: ISignatureRequestsLogDTO;
-    var Destination: ISignatureRequestsLog)
-  begin
-    Destination.SetID(Source.ID);
-    Destination.SetERROR_CODE(Source.ERROR_CODE);
-    Destination.SetERROR_MESSAGE(Source.ERROR_MESSAGE);
-    Destination.SetDATE_RUN(ISO8601ToDate(Source.DATE_RUN));
-    Destination.SetID_Signature_Requests(Source.ID_Signature_Requests);
-  end);
 
 end.

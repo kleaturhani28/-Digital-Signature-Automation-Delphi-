@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.
-  SignatureJobRequestsLog;
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog;
 
 interface
 
@@ -11,78 +10,89 @@ type
 
   TSignatureJobRequestsLog = class(TInterfacedObject, ISignatureJobRequestsLog)
   private
-    FDATE_RUN: TDateTime;
-    FERROR_CODE: string;
-    FERROR_MESSAGE: string;
-    FID: Integer;
-    FID_Signature_Requests: Integer;
+    Fmessage: string;
+    Fcode: string;
+    Fid: Integer;
+    Fjob_id: integer;
+    Flevel: string;
+    Fts: string;
 
   public
-    function DATE_RUN: TDateTime;
-    function ERROR_CODE: string;
-    function ERROR_MESSAGE: string;
-    function ID: Integer;
-    function ID_Signature_Requests: Integer;
+    function &message: string;
+    function code: string;
+    function id: Integer;
+    function job_id: integer;
+    function level: string;
+    function ts: string;
 
-    procedure SetDATE_RUN(const Value: TDateTime);
-    procedure SetERROR_CODE(const Value: string);
-    procedure SetERROR_MESSAGE(const Value: string);
-    procedure SetID(const Value: Integer);
-    procedure SetID_Signature_Requests(const Value: Integer);
+    procedure Setcode(const Value: string);
+    procedure Setid(const Value: Integer);
+    procedure Setjob_id(const Value: Integer);
+    procedure Setlevel(const Value: string);
+    procedure Setmessage(const Value: string);
+    procedure Setts(const Value: string);
   end;
 
 implementation
 
-{ TSignatureJobRequestsLog }
-
-function TSignatureJobRequestsLog.DATE_RUN: TDateTime;
+function TSignatureJobRequestsLog.&message: string;
 begin
-  Result := FDATE_RUN;
+  result := Fmessage;
 end;
 
-function TSignatureJobRequestsLog.ERROR_CODE: string;
+function TSignatureJobRequestsLog.code: string;
 begin
-  Result := FERROR_CODE;
+  result := Fcode;
 end;
 
-function TSignatureJobRequestsLog.ERROR_MESSAGE: string;
+function TSignatureJobRequestsLog.id: Integer;
 begin
-  Result := FERROR_MESSAGE;
+  result := Fid;
 end;
 
-function TSignatureJobRequestsLog.ID: Integer;
+function TSignatureJobRequestsLog.job_id: integer;
 begin
-  Result := FID;
+  result := Fjob_id;
 end;
 
-function TSignatureJobRequestsLog.ID_Signature_Requests: Integer;
+function TSignatureJobRequestsLog.level: string;
 begin
-  Result := FID_Signature_Requests;
+  result := Flevel;
 end;
 
-procedure TSignatureJobRequestsLog.SetDATE_RUN(const Value: TDateTime);
+procedure TSignatureJobRequestsLog.Setcode(const Value: string);
 begin
-  FDATE_RUN := Value;
+  Fcode := Value;
 end;
 
-procedure TSignatureJobRequestsLog.SetERROR_CODE(const Value: string);
+procedure TSignatureJobRequestsLog.Setid(const Value: Integer);
 begin
-  FERROR_CODE := Value;
+  Fid := Value;
 end;
 
-procedure TSignatureJobRequestsLog.SetERROR_MESSAGE(const Value: string);
+procedure TSignatureJobRequestsLog.Setjob_id(const Value: Integer);
 begin
-  FERROR_MESSAGE := Value;
+  Fjob_id := Value;
 end;
 
-procedure TSignatureJobRequestsLog.SetID(const Value: Integer);
+procedure TSignatureJobRequestsLog.Setlevel(const Value: string);
 begin
-  FID := Value;
+  Flevel := Value;
 end;
 
-procedure TSignatureJobRequestsLog.SetID_Signature_Requests(const Value: Integer);
+procedure TSignatureJobRequestsLog.Setmessage(const Value: string);
 begin
-  FID_Signature_Requests := Value;
+  Fmessage := Value;
+end;
+
+procedure TSignatureJobRequestsLog.Setts(const Value: string);
+begin
+  Fts := Value;
+end;
+
+function TSignatureJobRequestsLog.ts: string;
+begin
+  result := Fts;
 end;
 
 end.

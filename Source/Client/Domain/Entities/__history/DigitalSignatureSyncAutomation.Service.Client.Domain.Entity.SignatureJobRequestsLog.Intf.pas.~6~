@@ -1,0 +1,25 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf;
+
+interface
+
+type
+
+  ISignatureJobRequestsLog = interface(IInvokable)
+    ['{AD3FC906-BDD5-48A0-B2D1-AAC5936BACE9}']
+    function id: Integer;
+    function job_id: integer;
+    function level: string;
+    function code: string;
+    function &message: string;
+    function ts: string;
+
+    procedure SetID(const Value: Integer);
+    procedure SetERROR_CODE(const Value: string);
+    procedure SetERROR_MESSAGE(const Value: string);
+    procedure SetDATE_RUN(const Value: TDateTime);
+    procedure SetID_Signature_Requests(const Value: Integer);
+  end;
+
+implementation
+
+end.

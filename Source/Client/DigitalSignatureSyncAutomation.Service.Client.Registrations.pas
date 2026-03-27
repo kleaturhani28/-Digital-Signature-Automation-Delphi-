@@ -46,7 +46,6 @@ uses
   Fido.Registration,
   FireDac.Stan.Def,
   FireDac.Phys.SQLite,
-  // FireDac.Phys.MSSQL,
   Fido.CommandLine.Intf,
   Fido.Consul.DI.Registration,
   Fido.CommandLine,
@@ -55,22 +54,63 @@ uses
   Fido.Containers,
   Fido.Consul.Service.Intf,
   System.SysUtils,
-  Fido.Web.Server.Interpreter.Intf;
+  Fido.Web.Server.Interpreter.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Utils,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Types,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.WriteLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.ArchiveService,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.ArchiveService.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureSignerService.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequestsLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureSignerService,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequestsLog,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequests,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Health,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback;
 
 type
-  OpenAPIDocSignServiceClientRegistrations = record
+  DigitalSignatureSyncAutomationServiceClientRegistrations = record
   public
     class procedure RegisterCommandLine(const Container: TContainer); static;
-    class procedure Register(const Container: TContainer;
-      const FileIni: TMemIniFile); static;
+    class procedure Register(const Container: TContainer; const FileIni: TMemIniFile); static;
   end;
 
 implementation
 
-{ OpenAPIDocSignServiceClientRegistrations }
+{ DigitalSignatureSyncAutomationServiceClientRegistrations }
 
-class procedure OpenAPIDocSignServiceClientRegistrations.Register
-  (const Container: TContainer; const FileIni: TMemIniFile);
+class procedure DigitalSignatureSyncAutomationServiceClientRegistrations.Register(
+    const Container: TContainer;
+    const FileIni: TMemIniFile
+);
 var
   MainDatabaseParams: IShared<TStringList>;
 begin
@@ -78,56 +118,61 @@ begin
 
   // Logging
   Container.RegisterType<ILogAppender>(
-    function: ILogAppender
-    var
-      LogFile: string;
-    begin
-      LogFile := FileIni.ReadString('Log', 'Filename',
-        Container.Resolve<IConfigOptions>.LogFileName);
-      if not TFile.Exists(LogFile) then
-        LogFile := Container.Resolve<IConfigOptions>.LogFileName;
-      Result := TPermanentFileLogAppender.Create(LogFile);
-    end);
+      function: ILogAppender
+      var
+        LogFile: string;
+      begin
+        LogFile := FileIni.ReadString('Log', 'Filename', Container.Resolve<IConfigOptions>.LogFileName);
+        if not TFile.Exists(LogFile) then
+          LogFile := Container.Resolve<IConfigOptions>.LogFileName;
+        Result := TPermanentFileLogAppender.Create(LogFile);
+      end
+  );
 
-  Container.RegisterType<ILogger>(
-    function: ILogger
-    begin
-      Result := TLogger.Create(TLoggerController.Create
-        ([Container.Resolve<ILogAppender>]));
-    end).AsSingleton;
+  Container
+      .RegisterType<ILogger>(
+          function: ILogger
+          begin
+            Result := TLogger.Create(TLoggerController.Create([Container.Resolve<ILogAppender>]));
+          end)
+      .AsSingleton;
 
   // IndyApiServer
   Container.RegisterType<IWebServer, TResourceWebServer>;
   Container.Build;
 
   Container.RegisterType<IApiServer>(
-    function: IApiServer
-    begin
-      Result := TIndyApiServer.Create(FileIni.ReadInteger('WebServer', 'Port',
-        10123), FileIni.ReadInteger('WebServer', 'MaxConnections', 0),
-        TSSLCertData.CreateEmpty);
+      function: IApiServer
+      begin
+        Result :=
+            TIndyApiServer.Create(
+                FileIni.ReadInteger('WebServer', 'Port', 10123),
+                FileIni.ReadInteger('WebServer', 'MaxConnections', 0),
+                TSSLCertData.CreateEmpty
+            );
 
-      Result.SetWebServer(Container.Resolve<IWebServer>([TNamedValue.From <
-        TArray < IWebServerInterpreter >> ([], 'Interpreters')]));
-    end);
+        Result.SetWebServer(
+            Container.Resolve<IWebServer>([TNamedValue.From<TArray<IWebServerInterpreter>>([], 'Interpreters')])
+        );
+      end
+  );
 
   // Database
   MainDatabaseParams := Shared.Make<TStringList>(TStringList.Create);
 
   FileIni.ReadSectionValues('Database', MainDatabaseParams);
 
-  Container.RegisterType<TFireDacConnections>(
-    function: TFireDacConnections
-    begin
-      Result := TFireDacPerThreadConnections.Create(MainDatabaseParams);
-    end).AsSingleton;
+  Container
+      .RegisterType<TFireDacConnections>(
+          function: TFireDacConnections begin Result := TFireDacPerThreadConnections.Create(MainDatabaseParams); end)
+      .AsSingleton;
 
   Container.RegisterType<IStatementExecutor>(
-    function: IStatementExecutor
-    begin
-      Result := TFireDacStatementExecutor.Create
-        (Container.Resolve<TFireDacConnections>);
-    end);
+      function: IStatementExecutor
+      begin
+        Result := TFireDacStatementExecutor.Create(Container.Resolve<TFireDacConnections>);
+      end
+  );
 
   Container.RegisterType<ITransaction, TTransaction>;
   Container.RegisterType<ITransactionHandler, TFireDacTransactionHandler>;
@@ -135,19 +180,22 @@ begin
   // Migrations
   Container.RegisterType<IDatabaseScriptRunner, TFireDacDatabaseScriptRunner>;
   Container.RegisterType<IDatabaseMigrationsRepository>(
-    function: IDatabaseMigrationsRepository
-    begin
-      Result := TDatabaseMigrationsRepository.Create
-        (Container.Resolve<TFireDacConnections>, 'OpenAPIDocSign.db');
-    end);
+      function: IDatabaseMigrationsRepository
+      begin
+        Result := TDatabaseMigrationsRepository.Create(Container.Resolve<TFireDacConnections>, 'OpenAPIDocSign.db');
+      end
+  );
   Container.RegisterType<IDatabaseMigrationsModel>(
-    function: IDatabaseMigrationsModel
-    begin
-      Result := TDatabaseMigrationsModel.Create
-        (Container.Resolve<IDatabaseScriptRunner>,
-        Container.Resolve<IDatabaseMigrationsRepository>,
-        TPath.Combine(TPath.GetLibraryPath, 'DbMigrations'));
-    end);
+      function: IDatabaseMigrationsModel
+      begin
+        Result :=
+            TDatabaseMigrationsModel.Create(
+                Container.Resolve<IDatabaseScriptRunner>,
+                Container.Resolve<IDatabaseMigrationsRepository>,
+                TPath.Combine(TPath.GetLibraryPath, 'DbMigrations')
+            );
+      end
+  );
 
   // Presentation
   Container.RegisterType<IMainView, TMainView>;
@@ -158,78 +206,66 @@ begin
   Container.RegisterType<THealthApiServerController>;
 
   // Usecases
-  Container.RegisterType<ICallAdiutoApiUseCase, TCallAdiutoApiUseCase>;
-  Container.RegisterType<IDownloadSignedPdfUseCase, TDownloadSignedPdfUseCase>;
-  Container.RegisterType<ILoopPdfSignatureExecutionUseCase,
-    TLoopPdfSignatureExecutionUseCase>;
+  Container.RegisterType<ICallArchiveServiceApiUseCase, TCallArchiveServiceApiUseCase>;
+  Container.RegisterType<IDownloadSignedPDFFileUseCase, TDownloadSignedPDFFileUseCase>;
+  Container.RegisterType<ILoopPDFFileSignatureExecutionUseCase, TLoopPDFFileSignatureExecutionUseCase>;
   Container.RegisterType<IReachRunMaxLimitUseCase, TReachRunMaxLimitUseCase>;
-  Container.RegisterType<IStartAsyncSignatureUseCase,
-    TStartAsyncSignatureUseCase>;
+  Container.RegisterType<IStartAsyncSignatureUseCase, TStartAsyncSignatureUseCase>;
   Container.RegisterType<IWriteLogUseCase, TWriteLogUseCase>;
-  Container.RegisterType<IHandleSignatureCallbackUseCase,
-    THandleSignatureCallbackUseCase>;
+  // Container.RegisterType<IHandleSignatureCallbackUseCase, THandleSignatureCallbackUseCase>;
 
   // Repositories
-  Container.RegisterType<ISignatureRequestsLogRepository,
-    TSignatureRequestsLogRepository>;
-  Container.RegisterType<ISignatureRequestsRepository,
-    TSignatureRequestsRepository>;
-  Container.RegisterType<ISignatureOpenAPIRepository,
-    TSignatureOpenAPIRepository>;
-  Container.RegisterType<IAdiutoAPIRepository, TAdiutoAPIRepository>;
-  Container.RegisterType<IAdiutoRepository, TAdiutoRepository>;
+  Container.RegisterType<ISignatureJobRequestsRepository, TSignatureJobRequestsRepository>;
+  Container.RegisterType<ISignatureJobRequestsLogRepository, TSignatureJobRequestsLogRepository>;
+  Container.RegisterType<ISignatureSignerServiceRepository, TSignatureSignerServiceRepository>;
+  //  Container.RegisterType<IAdiutoAPIRepository, TAdiutoAPIRepository>;
+  //  Container.RegisterType<IAdiutoRepository, TAdiutoRepository>;
 
   // Gateways
-  Container.RegisterType<IAdiutoDocGetFieldsAndValuesQuery,
-    TAdiutoDocGetFieldsAndValuesQuery>;
-  Container.RegisterType<IAdiutoAPILoginCommand, TAdiutoAPILoginCommand>;
-  Container.RegisterType<IAdiutoAPIInsertCommand, TAdiutoAPIInsertCommand>;
+  //  Container.RegisterType<IAdiutoDocGetFieldsAndValuesQuery, TAdiutoDocGetFieldsAndValuesQuery>;
+  //  Container.RegisterType<IAdiutoAPILoginCommand, TAdiutoAPILoginCommand>;
+  //  Container.RegisterType<IAdiutoAPIInsertCommand, TAdiutoAPIInsertCommand>;
 
-  Containers.RegisterVirtualQuery<ISignatureRequestsDTO,
-    ISignatureRequestsListQuery>(Container);
-  Containers.RegisterVirtualQuery<ISignatureRequestsDTO, IPDFByIdQuery>
-    (Container);
-  Containers.RegisterVirtualQuery<ISignatureRequestsDTO, IPDFByExternalIdQuery>
-    (Container);
-  Containers.RegisterVirtualStatement<ISignatureRequestsUpdateCommand>
-    (Container);
-  Containers.RegisterVirtualStatement<IInsertSignatureRequestsLogCommand>
-    (Container);
-  Containers.RegisterVirtualStatement<ISignatureRequestsLogLastIdQuery>
-    (Container);
+  Containers.RegisterVirtualQuery<ISignatureJobRequestsDTO, ISignatureJobRequestsListQuery>(Container);
+  Containers.RegisterVirtualQuery<ISignatureJobRequestsDTO, IPDFByIdQuery>(Container);
+  //  Containers.RegisterVirtualQuery<ISignatureJobRequestsDTO, IPDFByExternalIdQuery>(Container);
+  Containers.RegisterVirtualStatement<ISignatureJobRequestsUpdateCommand>(Container);
+  Containers.RegisterVirtualStatement<IInsertSignatureJobRequestsLogCommand>(Container);
+  Containers.RegisterVirtualStatement<ISignatureJobRequestsLogLastIdQuery>(Container);
 
-  Container.RegisterType<ISignatureOpenAPIInsertApiConfiguration>(
-    function: ISignatureOpenAPIInsertApiConfiguration
-    begin
-      Result := TSignatureOpenAPIInsertApiConfiguration.Create
-        (FileIni.ReadString('Endpoints', 'SignaturePOST',
-        Constants.Endpoint.UrlPOST), True, True);
-    end).AsSingleton;
-  Containers.RegisterJSONClientApi<ISignatureOpenAPIInsertCommandApi,
-    ISignatureOpenAPIInsertApiConfiguration>(Container);
+  Container
+      .RegisterType<ISignatureOpenAPIInsertApiConfiguration>(
+          function: ISignatureOpenAPIInsertApiConfiguration
+          begin
+            Result :=
+                TSignatureOpenAPIInsertApiConfiguration
+                    .Create(FileIni.ReadString('Endpoints', 'SignaturePOST', Constants.Endpoint.UrlPOST), True, True);
+          end)
+      .AsSingleton;
+  Containers
+      .RegisterJSONClientApi<ISignatureOpenAPIInsertCommandApi, ISignatureOpenAPIInsertApiConfiguration>(Container);
 
   // Entities
-  Container.RegisterType<ISignatureRequestsLog, TSignatureRequestsLog>;
-  Container.RegisterType<ISignatureRequests, TSignatureRequests>;
-  Container.RegisterType<IAdiutoDoc, TAdiutoDoc>;
+  Container.RegisterType<ISignatureJobRequestsLog, TSignatureJobRequestsLog>;
+  Container.RegisterType<ISignatureJobRequests, TSignatureJobRequests>;
+  //  Container.RegisterType<IAdiutoDoc, TAdiutoDoc>;
 
-  Container.RegisterType < Func < ISignatureRequests >> (
-    function: Func<ISignatureRequests>
-    begin
-      Result := function: ISignatureRequests
-        begin
-          Result := Container.Resolve<ISignatureRequests>;
-        end;
-    end);
+  Container.RegisterType<Func<ISignatureJobRequests>>(
+      function: Func<ISignatureJobRequests>
+      begin
+        Result := function: ISignatureJobRequests begin Result := Container.Resolve<ISignatureJobRequests>; end;
+      end
+  );
 
-  Container.RegisterType<ISignaturePDF, TSignaturePDF>;
+  Container.RegisterType<IPDFFileSignature, IPDFFileSignature>;
 
   // Build the container
   Container.Build;
 end;
 
-class procedure OpenAPIDocSignServiceClientRegistrations.RegisterCommandLine
-  (const Container: TContainer);
+class procedure DigitalSignatureSyncAutomationServiceClientRegistrations.RegisterCommandLine(
+    const Container: TContainer
+);
 var
   cmd: TCommandDefinition;
   option: IOptionDefinition;
@@ -237,53 +273,55 @@ begin
   // Common options for all commands
 
   // Inifile
-  option := TOptionsRegistry.RegisterOption<string>
-    (Constants.CommandLine.ConfigOption,
-    Constants.CommandLine.ConfigOptionShort,
-    'The INI file name for common configurations',
-    procedure(const value: string)
-    begin
-      Container.Resolve<IConfigOptions>.SetIniFileName(value);
-    end);
+  option :=
+      TOptionsRegistry.RegisterOption<string>(
+          Constants.CommandLine.ConfigOption,
+          Constants.CommandLine.ConfigOptionShort,
+          'The INI file name for common configurations',
+          procedure(const value: string) begin Container.Resolve<IConfigOptions>.SetIniFileName(value); end
+      );
 
   // Logfile
-  option := TOptionsRegistry.RegisterOption<string>
-    (Constants.CommandLine.LogFile, Constants.CommandLine.LogFileShort,
-    'The LOG file name for common logging',
-    procedure(const value: string)
-    begin
-      Container.Resolve<IConfigOptions>.SetLogFileName(value);
-    end);
+  option :=
+      TOptionsRegistry.RegisterOption<string>(
+          Constants.CommandLine.LogFile,
+          Constants.CommandLine.LogFileShort,
+          'The LOG file name for common logging',
+          procedure(const value: string) begin Container.Resolve<IConfigOptions>.SetLogFileName(value); end
+      );
 
   // Help
-  cmd := TOptionsRegistry.RegisterCommand(Constants.CommandLine.HelpCommand,
-    Constants.CommandLine.HelpCommandAlias, 'get some help', '',
-    'help [comando]');
-  option := cmd.RegisterUnNamedOption<string>
-    ('''Choose one of the following commands:''', 'command',
-    procedure(const value: string)
-    begin
-      Container.Resolve<IHelpOptions>.SetHelpCommand(value);
-    end);
+  cmd :=
+      TOptionsRegistry.RegisterCommand(
+          Constants.CommandLine.HelpCommand,
+          Constants.CommandLine.HelpCommandAlias,
+          'get some help',
+          '',
+          'help [comando]'
+      );
+  option :=
+      cmd.RegisterUnNamedOption<string>(
+          '''Choose one of the following commands:''',
+          'command',
+          procedure(const value: string) begin Container.Resolve<IHelpOptions>.SetHelpCommand(value); end
+      );
 
   // Run Options
-  option := TOptionsRegistry.RegisterOption<Integer>
-    (Constants.CommandLine.RetryInterval,
-    Constants.CommandLine.RetryIntervalShort,
-    'The time (in seconds) between one SQL call to the next retry (Default 1 second)',
-    procedure(const value: Integer)
-    begin
-      Container.Resolve<IRunOptions>.SetRetryInterval(value);
-    end);
+  option :=
+      TOptionsRegistry.RegisterOption<Integer>(
+          Constants.CommandLine.RetryInterval,
+          Constants.CommandLine.RetryIntervalShort,
+          'The time (in seconds) between one SQL call to the next retry (Default 1 second)',
+          procedure(const value: Integer) begin Container.Resolve<IRunOptions>.SetRetryInterval(value); end
+      );
 
-  option := TOptionsRegistry.RegisterOption<Boolean>
-    (Constants.CommandLine.CallbackServerCodeOption,
-    Constants.CommandLine.CallbackServerCodeOptionShort,
-    'Grab data for this callbackserver',
-    procedure(const value: Boolean)
-    begin
-      Container.Resolve<IRunOptions>.SetCallbackServer(value)
-    end);
+  option :=
+      TOptionsRegistry.RegisterOption<Boolean>(
+          Constants.CommandLine.CallbackServerCodeOption,
+          Constants.CommandLine.CallbackServerCodeOptionShort,
+          'Grab data for this callbackserver',
+          procedure(const value: Boolean) begin Container.Resolve<IRunOptions>.SetCallbackServer(value) end
+      );
   option.HasValue := True;
 
   Container.RegisterType<IConfigOptions, TConfigOptions>.AsSingleton;

@@ -5,7 +5,10 @@ interface
 uses
   Fido.DesignPatterns.Observable.Delegated,
   Fido.CommandLine.Intf,
-  Fido.Utilities;
+  Fido.Utilities,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine,
+  DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.Intf;
 
 type
   TMainViewModel = class(TDelegatedObservable, IMainViewModel)
@@ -14,7 +17,7 @@ type
     FCommandResult: string;
     FCommand: string;
     FHelpOptions: IHelpOptions;
-    FLoopPdfSignatureExecutionUseCase: ILoopPdfSignatureExecutionUseCase;
+    FLoopPdfSignatureExecutionUseCase: ILoopPDFFileSignatureExecutionUseCase;
   public
     function Command: string;
     function CommandResult: string;
@@ -25,9 +28,11 @@ type
     procedure Welcome;
     procedure Clear;
 
-    constructor Create(const CommandLine: IFidoCommandLine;
-      const HelpOptions: IHelpOptions; const LoopPdfSignatureExecutionUseCase
-      : ILoopPdfSignatureExecutionUseCase); reintroduce;
+    constructor Create(
+        const CommandLine: IFidoCommandLine;
+        const HelpOptions: IHelpOptions;
+        const LoopPdfSignatureExecutionUseCase: ILoopPDFFileSignatureExecutionUseCase
+    ); reintroduce;
 
   end;
 
@@ -43,15 +48,17 @@ begin
   result := FCommandResult;
 end;
 
-constructor TMainViewModel.Create(const CommandLine: IFidoCommandLine;
-  const HelpOptions: IHelpOptions; const LoopPdfSignatureExecutionUseCase
-  : ILoopPdfSignatureExecutionUseCase);
+constructor TMainViewModel.Create(
+    const CommandLine: IFidoCommandLine;
+    const HelpOptions: IHelpOptions;
+    const LoopPdfSignatureExecutionUseCase: ILoopPDFFileSignatureExecutionUseCase
+);
 begin
   inherited Create(nil);
   FCommandLine := Utilities.CheckNotNullAndSet(CommandLine, 'CommandLine');
   FHelpOptions := Utilities.CheckNotNullAndSet(HelpOptions, 'HelpOptions');
-  FLoopPdfSignatureExecutionUseCase := Utilities.CheckNotNullAndSet
-    (LoopPdfSignatureExecutionUseCase, 'LoopPdfSignatureExecutionUseCase');
+  FLoopPdfSignatureExecutionUseCase :=
+      Utilities.CheckNotNullAndSet(LoopPdfSignatureExecutionUseCase, 'LoopPdfSignatureExecutionUseCase');
 end;
 
 procedure TMainViewModel.Clear;

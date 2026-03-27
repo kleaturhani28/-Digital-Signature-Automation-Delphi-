@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.
-  SignatureJobRequests.Intf;
+unit DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests.Intf;
 
 interface
 
@@ -16,47 +15,39 @@ type
 
   ISignatureJobRequestsDTO = interface(IInvokable)
     ['{E855EACB-3F76-4D8F-9E80-5D11465AB88D}']
-    function ID: Integer;
-    function TipoApi: string;
-    function Firmatari: string;
-    function Stato: Integer;
-    function FileInput: string;
-    function DateIns: string;
-    function DateFirma: string;
-    function MAX_RUN: Integer;
-    function ACTUAL_RUN: Integer;
-    function ExternalID: string;
-    function Family: string;
-    function Fidd: string;
-    function UpdateFields: string;
+    function id: Integer;
+    function sourcepath: string;
+    function status: integer;
+    function attempts: integer;
+    function max_attempts: integer;
+    function signed_path: string;
+    function last_error: string;
+    function created_at: TDateTime;
+    function signed_at: TDateTime;
   end;
 
-  [SQLResource('OPENAPIDOCSIGN_SERVICE_CLIENT_SIGNATUREREQUESTSLISTQUERY')]
-  ISignatureRequestsListQuery = interface(IVirtualQuery)
-    ['{4698CEE2-BEB3-4D9F-8828-7C7EA6449E6C}']
+  [SQLResource('DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLISTQUERY')]
+  ISignatureJobRequestsListQuery = interface(IVirtualQuery)
+    ['{157C23DD-86D8-44C8-981C-E1457A93B782}']
     function Open: IReadOnlyList<ISignatureJobRequestsDTO>;
   end;
 
-  [SQLResource('OPENAPIDOCSIGN_SERVICE_CLIENT_PDFBYIDQUERY')]
+  [SQLResource('DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_PDFBYIDQUERY')]
   IPDFByIdQuery = interface(IVirtualQuery)
-    ['{224EF893-F0D2-4AA3-AC54-D2A1CF56D640}']
+    ['{4B7A0D8C-719A-4473-B7F8-0B865DBFAAF3}']
     function Open(const ID: Integer): IReadOnlyList<ISignatureJobRequestsDTO>;
   end;
 
-  [SQLResource('OPENAPIDOCSIGN_SERVICE_CLIENT_PDFBYEXTERNALIDQUERY')]
-  IPDFByExternalIdQuery = interface(IVirtualQuery)
-    ['{51CDF90B-A084-4B30-9782-95DDA73C9C27}']
-    function Open(const ExternalID: string)
-      : IReadOnlyList<ISignatureJobRequestsDTO>;
-  end;
+//  [SQLResource('DIGITALSIGNATURESYNCAUTOMATION_CLIENT_PDFBYEXTERNALIDQUERY')]
+//  IPDFByExternalIdQuery = interface(IVirtualQuery)
+//    ['{E71F658E-5F49-49A4-A91E-1FD3A951AD33}']
+//    function Open(const ExternalID: string): IReadOnlyList<ISignatureJobRequestsDTO>;
+//  end;
 
-  [Statement(TStatementType.stCommand,
-    'OPENAPIDOCSIGN_SERVICE_CLIENT_SIGNATUREREQUESTSUPDATECOMMAND')]
-  ISignatureRequestsUpdateCommand = interface(IVirtualStatement)
-    ['{A7AB6427-490C-490B-A934-C372A2234573}']
-    function Execute(const ID: Integer; const Stato: Integer;
-      const DateFirma: string; const ACTUAL_RUN: Integer;
-      const ExternalID: string): Integer;
+  [Statement(TStatementType.stCommand, 'DIGITALSIGNATURESYNCAUTOMATION_CLIENT_SIGNATUREJOBREQUESTSUPDATECOMMAND')]
+  ISignatureJobRequestsUpdateCommand = interface(IVirtualStatement)
+    ['{E9B464A9-780B-4EE3-BBF4-784F886FE078}']
+    function Execute(const id: Integer; const status: Integer; const signet_at: string): Integer;
   end;
 
 implementation

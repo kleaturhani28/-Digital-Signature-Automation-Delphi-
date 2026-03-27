@@ -1,0 +1,26 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf;
+
+interface
+
+uses
+  System.SysUtils,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf,
+  Spring.Collections;
+
+type
+
+  ESignatureJobRequestsRepositoryException = class(Exception);
+
+  ISignatureJobRequestsRepository = interface(IInvokable)
+    ['{D60A7691-08F0-4BEB-B080-B7C91AF515CC}']
+
+    function GetList: IReadOnlyList<ISignatureJobRequests>;
+    function GetPDFById(const Value: Integer): ISignatureJobRequests;
+    function GetPDFByExternalId(const Value: string): ISignatureJobRequests;
+    procedure Update(const Value: ISignatureJobRequests);
+  end;
+
+implementation
+
+end.

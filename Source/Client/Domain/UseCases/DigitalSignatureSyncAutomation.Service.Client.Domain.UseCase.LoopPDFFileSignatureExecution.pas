@@ -1,28 +1,22 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.
-  LoopPDFFileSignatureExecution;
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution;
 
 interface
 
 uses
   Spring.Collections,
   Fido.Utilities,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.
-    LoopPDFFileSignatureExecution.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.
-    SignatureJobRequests.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.
-    CallArchiveServiceApi.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.
-    DownloadSignedPDFFile.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.
-    ReachRunMaxLimit.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.
-    StartAsyncSignature.Intf;
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.LoopPDFFileSignatureExecution.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.ReachRunMaxLimit.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.StartAsyncSignature.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf,
+  System.SysUtils;
 
 type
 
-  TLoopPDFFileSignatureExecutionUseCase = class(TInterfacedObject,
-    ILoopPDFFileSignatureExecutionUseCase)
+  TLoopPDFFileSignatureExecutionUseCase = class(TInterfacedObject, ILoopPDFFileSignatureExecutionUseCase)
   private
     FRepository: ISignatureJobRequestsRepository;
     FStartAsyncSignatureUseCase: IStartAsyncSignatureUseCase;
@@ -33,34 +27,35 @@ type
   public
     procedure Run;
 
-    constructor Create(const Repository: ISignatureJobRequestsRepository;
-      const StartAsyncSignatureUseCase: IStartAsyncSignatureUseCase;
-      const DownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
-      const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
-      const ReachRunMaxLimitUseCase: IReachRunMaxLimitUseCase);
+    constructor Create(
+        const Repository: ISignatureJobRequestsRepository;
+        const StartAsyncSignatureUseCase: IStartAsyncSignatureUseCase;
+        const DownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
+        const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
+        const ReachRunMaxLimitUseCase: IReachRunMaxLimitUseCase
+    );
   end;
 
 implementation
 
 { TLoopPDFFileSignatureExecutionUseCase }
 
-constructor TLoopPDFFileSignatureExecutionUseCase.Create(const Repository
-  : ISignatureJobRequestsRepository;
-  const StartAsyncSignatureUseCase: IStartAsyncSignatureUseCase;
-  const DownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
-  const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
-  const ReachRunMaxLimitUseCase: IReachRunMaxLimitUseCase);
+constructor TLoopPDFFileSignatureExecutionUseCase.Create(
+    const Repository: ISignatureJobRequestsRepository;
+    const StartAsyncSignatureUseCase: IStartAsyncSignatureUseCase;
+    const DownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
+    const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
+    const ReachRunMaxLimitUseCase: IReachRunMaxLimitUseCase
+);
 begin
   inherited Create;
   FRepository := Utilities.CheckNotNullAndSet(Repository, 'Repository');
-  FStartAsyncSignatureUseCase := Utilities.CheckNotNullAndSet
-    (StartAsyncSignatureUseCase, 'StartAsyncSignatureUseCase');
-  FDownloadSignedPDFFileUseCase := Utilities.CheckNotNullAndSet
-    (DownloadSignedPDFFileUseCase, 'DownloadSignedPDFFileUseCase');
-  FCallArchiveServiceApiUseCase := Utilities.CheckNotNullAndSet
-    (CallArchiveServiceApiUseCase, 'CallArchiveServiceApiUseCase');
-  FReachRunMaxLimitUseCase := Utilities.CheckNotNullAndSet
-    (ReachRunMaxLimitUseCase, 'ReachRunMaxLimitUseCase');
+  FStartAsyncSignatureUseCase := Utilities.CheckNotNullAndSet(StartAsyncSignatureUseCase, 'StartAsyncSignatureUseCase');
+  FDownloadSignedPDFFileUseCase :=
+      Utilities.CheckNotNullAndSet(DownloadSignedPDFFileUseCase, 'DownloadSignedPDFFileUseCase');
+  FCallArchiveServiceApiUseCase :=
+      Utilities.CheckNotNullAndSet(CallArchiveServiceApiUseCase, 'CallArchiveServiceApiUseCase');
+  FReachRunMaxLimitUseCase := Utilities.CheckNotNullAndSet(ReachRunMaxLimitUseCase, 'ReachRunMaxLimitUseCase');
 end;
 
 procedure TLoopPDFFileSignatureExecutionUseCase.Run;
@@ -71,24 +66,23 @@ begin
   List := FRepository.GetList;
 
   List.ForEach(
-    procedure(const ISignatureJobRequests: ISignatureJobRequests)
-    var
-      ISignatureJobRequestsConcrete: ISignatureJobRequests;
-    begin
-      ISignatureJobRequestsConcrete := ISignatureJobRequests;
-
-      IsMaxLimitReached := FReachRunMaxLimitUseCase.Run
-        (ISignatureJobRequestsConcrete);
-
-      if not IsMaxLimitReached then
+      procedure(const SignatureRequests: ISignatureJobRequests)
+      var
+        SignatureRequestsConcrete: ISignatureJobRequests;
       begin
-        ISignatureJobRequestsConcrete.SetStato(1);
-        ISignatureJobRequestsConcrete.SetDateFirma(Now);
-        FRepository.Update(ISignatureJobRequestsConcrete);
+        SignatureRequestsConcrete := SignatureRequests;
 
-        FStartAsyncSignatureUseCase.Run(ISignatureJobRequestsConcrete.ID);
-      end;
-    end);
+        IsMaxLimitReached := FReachRunMaxLimitUseCase.Run(SignatureRequestsConcrete);
+
+        if not IsMaxLimitReached then begin
+          SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsProcessing);
+          SignatureRequestsConcrete.Setsigned_at(Now);
+          FRepository.Update(SignatureRequestsConcrete);
+
+          FStartAsyncSignatureUseCase.Run(SignatureRequestsConcrete.ID);
+        end;
+      end
+  );
 end;
 
 end.

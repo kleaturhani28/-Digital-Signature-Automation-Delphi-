@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.
-  SignatureSignerService.Intf;
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureSignerService.Intf;
 
 interface
 
@@ -9,7 +8,7 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequests.Intf;
 
 type
-  ESignatureSignerServiceRepository = class(Exception);
+  ESignatureSignerServiceRepositoryException = class(Exception);
 
   ISignatureSignerServiceRepository = interface(IInvokable)
     ['{7499A556-08EB-4798-B146-B3B12394B3E8}']

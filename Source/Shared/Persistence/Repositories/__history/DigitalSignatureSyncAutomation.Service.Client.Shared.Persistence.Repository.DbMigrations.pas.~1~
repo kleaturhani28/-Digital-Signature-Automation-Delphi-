@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations;
+
+interface
+
+implementation
+
+end.

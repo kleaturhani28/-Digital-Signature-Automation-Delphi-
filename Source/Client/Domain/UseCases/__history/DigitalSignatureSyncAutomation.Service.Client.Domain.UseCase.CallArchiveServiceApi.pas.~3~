@@ -1,0 +1,13 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi;
+
+interface
+
+type
+
+  TCallArchiveServiceApiUseCase = class(TInterfacedObject, ICallArchiveServiceApiUseCase)
+
+  end;
+
+implementation
+
+end.

@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Shared.Types;
+
+interface
+
+implementation
+
+end.
