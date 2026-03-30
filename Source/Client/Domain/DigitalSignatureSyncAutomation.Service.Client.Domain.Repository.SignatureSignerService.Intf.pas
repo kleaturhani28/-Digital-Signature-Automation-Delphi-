@@ -13,8 +13,8 @@ type
   ISignatureSignerServiceRepository = interface(IInvokable)
     ['{7499A556-08EB-4798-B146-B3B12394B3E8}']
 
-    procedure Save(const PDFFile: IPDFFileSignature; const Req: ISignatureJobRequests);
-    function New: IPDFFileSignature;
+    procedure Save(const PDFFile: IPDFFileDocumensoSignature; const Req: ISignatureJobRequests);
+    function New: IPDFFileDocumensoSignature;
   end;
 
 implementation

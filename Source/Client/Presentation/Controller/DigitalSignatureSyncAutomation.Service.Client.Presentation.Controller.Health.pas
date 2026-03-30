@@ -1,5 +1,4 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Presentation.
-  Controller.Health;
+unit DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Health;
 
 interface
 
@@ -10,10 +9,11 @@ uses
   Fido.Http.Types,
   Fido.Api.Server.Resource.Attributes,
   Fido.Utilities,
-  SysUtils;
+  SysUtils,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants;
 
 type
-{$M+}
+  {$M+}
 
   [BaseUrl(Constants.Api)]
   [Consumes(mtJson)]

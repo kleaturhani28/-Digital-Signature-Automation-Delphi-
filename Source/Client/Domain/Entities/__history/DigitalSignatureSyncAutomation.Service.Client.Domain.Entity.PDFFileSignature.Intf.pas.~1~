@@ -1,7 +1,0 @@
-unit DigitalSignatureAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf;
-
-interface
-
-implementation
-
-end.

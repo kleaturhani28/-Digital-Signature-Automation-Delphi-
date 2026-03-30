@@ -12,11 +12,15 @@ uses
   Classes,
   Spring,
   Spring.Collections,
-  DigitalSignatureSyncAutomation.Service.Client.Shared.Utils;
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Utils,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf;
 
 type
+  {
+  DA VEDERE DOPO..
+
   Icallback = interface(IInvokable)
-    ['{268B5A43-7694-4508-A06D-5C62A3F8161F}']
+  //GUID
     function url: string;
   end;
 
@@ -28,59 +32,95 @@ type
 
     constructor Create(const Aurl: string);
   end;
+ }
 
-  TSignaturePDFDTO = record
+  TEnvelopeDistributeApi = record
   private
-    FinputDocuments: string;
-    FcertificateUsername: string;
-    FcertificatePassword: string;
-    Ftitle: string;
-    Fdescription: string;
-    FsignatureType: string;
-    Fcallback: Icallback;
+    FenvelopeId: string;
 
   public
-    function certificateUsername: string;
-    function certificatePassword: string;
+    function envelopeId: string;
+    constructor Create(const envelopeId: string);
+  end;
+
+  IRecipientApi = interface(IInvokable)
+    function email: string;
+    function name: string;
+    function role: TSignRecipientRoles;
+  end;
+
+  TRecipientApi = class(TInterfacedObject, IRecipientApi)
+  private
+    Femail: string;
+    Fname: string;
+    Frole: TSignRecipientRoles;
+
+  public
+    function email: string;
+    function name: string;
+    function role: TSignRecipientRoles;
+
+    constructor Create(Aemail: string; Aname: string; Arole: TSignRecipientRoles);
+  end;
+
+  TSignatureEnvelopeDTO = record
+  private
+    Ftype: string;
+    Ftitle: string;
+    Frecipients: IList<IRecipientApi>;
+  // Fcallback: Icallback;
+
+  public
+    function &type: string;
     function title: string;
-    function description: string;
-    function signatureType: string;
-    function inputDocuments: string;
-    function callback: Icallback;
+    function recipients: IReadOnlyList<IRecipientApi>;
 
-    constructor Create(
-        inputDocuments: string;
-        certificateUsername: string;
-        certificatePassword: string;
-        title: string;
-        description: string;
-        signatureType: string;
-        callback: Icallback
-    );
+    // function callback: Icallback;
+
+    constructor Create(const &type: string; const title: string; const recipients: IReadOnlyList<IRecipientApi>);
   end;
 
-  ISignatureOpenAPIInsertApiConfiguration = interface(IClientVirtualApiConfiguration)
-    ['{6971B8DD-CE9C-44CC-A6A9-3134AE8065E5}']
+  // Step 1: Create envelope with recipients and fields
+  ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration = interface(IClientVirtualApiConfiguration)
+    ['{17987D12-5BFC-4D70-97F2-1849260FF0EC}']
   end;
 
-  TSignatureOpenAPIInsertApiConfiguration =
-      class(TActiveVirtualApiConfiguration, ISignatureOpenAPIInsertApiConfiguration)
+  TCreateSignatureDocumensoSiteDevelopersInsertApiConfiguration =
+      class(TActiveVirtualApiConfiguration, ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration)
   public
     procedure CallBegins(const Call: TClientVirtualApiCall); override;
   end;
 
-  ISignatureOpenAPIInsertCommandApi = interface(IClientVirtualApi)
-    ['{23ABE63C-924A-4038-8CB4-700BFF9BC265}']
-    [Endpoint(rmPOST, '/EU-QES_automatic')]
-    [RequestParam('PDFDetails')]
-    function Execute(const PDFDetails: TSignaturePDFDTO): string;
+  ICreateSignatureDocumensoSiteDevelopersInsertCommandApi = interface(IClientVirtualApi)
+    ['{5D4CD0E2-6846-47BF-AFBB-321BE330455B}']
+    [Endpoint(rmPOST, '/envelope/create')]
+    [RequestParam('Details')]
+    function Execute(const Details: TSignatureEnvelopeDTO): string;
+  end;
+
+  // Step 2: Distribute (send) the document
+  ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration = interface(IClientVirtualApiConfiguration)
+    ['{7050449D-DC60-4793-992E-F4A0607B638D}']
+  end;
+
+  TSendSignatureDocumensoSiteDevelopersInsertApiConfiguration =
+      class(TActiveVirtualApiConfiguration, ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration)
+  public
+    procedure CallBegins(const Call: TClientVirtualApiCall); override;
+  end;
+
+  ISendSignatureDocumensoSiteDevelopersInsertCommandApi = interface(IClientVirtualApi)
+    ['{3039E493-2D12-4E40-A39B-89BE44FB651C}']
+    [Endpoint(rmPOST, '/envelope/distribute')]
+    [RequestParam('Details')]
+    function Execute(const Details: TEnvelopeDistributeApi): string;
   end;
 
 implementation
 
-{ TSignatureOpenAPIInsertApiConfiguration }
+{ TCreateSignatureDocumensoSiteDevelopersInsertApiConfiguration }
 
-procedure TSignatureOpenAPIInsertApiConfiguration.CallBegins(const Call: TClientVirtualApiCall);
+procedure TCreateSignatureDocumensoSiteDevelopersInsertApiConfiguration.CallBegins(const Call: TClientVirtualApiCall);
 var
   Token: string;
 begin
@@ -88,74 +128,82 @@ begin
   Utils.Authorization.InitCall(Call);
 end;
 
-{ TSignaturePDFDTO }
-
-constructor TSignaturePDFDTO.Create(
-    inputDocuments: string;
-    certificateUsername: string;
-    certificatePassword: string;
-    title: string;
-    description: string;
-    signatureType: string;
-    callback: Icallback
-);
-begin
-  FinputDocuments := inputDocuments;
-  FcertificateUsername := certificateUsername;
-  FcertificatePassword := certificatePassword;
-  Ftitle := title;
-  Fdescription := description;
-  FsignatureType := signatureType;
-  Fcallback := callback;
-
-end;
-
-function TSignaturePDFDTO.callback: Icallback;
-begin
-  result := Fcallback;
-end;
-
-function TSignaturePDFDTO.certificatePassword: string;
-begin
-  result := FcertificatePassword;
-end;
-
-function TSignaturePDFDTO.certificateUsername: string;
-begin
-  result := FcertificateUsername;
-end;
-
-function TSignaturePDFDTO.description: string;
-begin
-  result := Fdescription;
-end;
-
-function TSignaturePDFDTO.inputDocuments: string;
-begin
-  result := FinputDocuments;
-end;
-
-function TSignaturePDFDTO.signatureType: string;
-begin
-  result := FsignatureType;
-end;
-
-function TSignaturePDFDTO.title: string;
-begin
-  result := Ftitle;
-end;
-
-{ Tcallback }
-
-constructor Tcallback.Create(const Aurl: string);
+constructor TRecipientApi.Create(Aemail, Aname: string; Arole: TSignRecipientRoles);
 begin
   inherited Create;
-  Furl := Aurl;
+  Femail := Aemail;
+  Fname := Aname;
+  Frole := Arole;
 end;
 
-function Tcallback.url: string;
+// { Tcallback }
+//
+// constructor Tcallback.Create(const Aurl: string);
+// begin
+//  inherited Create;
+//  Furl := Aurl;
+// end;
+//
+// function Tcallback.url: string;
+// begin
+//  result := Furl;
+// end;
+
+function TRecipientApi.email: string;
 begin
-  result := Furl;
+  result := Femail;
+end;
+
+function TRecipientApi.name: string;
+begin
+  result := Fname;
+end;
+
+function TRecipientApi.role: TSignRecipientRoles;
+begin
+  result := FRole;
+end;
+
+constructor TEnvelopeDistributeApi.Create(const envelopeId: string);
+begin
+  FenvelopeId := envelopeId;
+end;
+
+function TEnvelopeDistributeApi.envelopeId: string;
+begin
+  result := FenvelopeId;
+end;
+
+{ TSignatureEnvelopeDTO }
+
+constructor TSignatureEnvelopeDTO.Create(const &type, title: string; const recipients: IReadOnlyList<IRecipientApi>);
+begin
+  Ftype := &type;
+  Ftitle := title;
+  FRecipients := TCollections.CreateList<IRecipientApi>(recipients);
+end;
+
+function TSignatureEnvelopeDTO.recipients: IReadOnlyList<IRecipientApi>;
+begin
+  result := FRecipients.AsReadOnly;
+end;
+
+function TSignatureEnvelopeDTO.title: string;
+begin
+  result := FTitle;
+end;
+
+function TSignatureEnvelopeDTO.&type: string;
+begin
+  result := Ftype;
+end;
+
+{ TSendSignatureDocumensoSiteDevelopersInsertApiConfiguration }
+
+procedure TSendSignatureDocumensoSiteDevelopersInsertApiConfiguration.CallBegins(const Call: TClientVirtualApiCall);
+begin
+  inherited;
+  Utils.Authorization.InitCall(Call);
 end;
 
 end.

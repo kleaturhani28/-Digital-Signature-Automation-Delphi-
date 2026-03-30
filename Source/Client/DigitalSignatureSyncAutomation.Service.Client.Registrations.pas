@@ -88,7 +88,7 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequests,
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main,

@@ -1,6 +1,5 @@
 unit DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback;
 
-
 interface
 
 uses
@@ -15,10 +14,13 @@ uses
   Threading,
   Web.HTTPApp,
   Classes,
-  Fido.JSON.Marshalling;
+  Fido.JSON.Marshalling,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf;
 
 type
-{$M+}
+  {$M+}
   IData = interface(IInvokable)
     function id: string;
   end;
@@ -27,24 +29,24 @@ type
     function data: IData;
   end;
 
-{$M+}
+  {$M+}
   [BaseUrl(Constants.API_PREFIX)]
   [Consumes(mtJson)]
   [Produces(mtJson)]
   TCallbackApiServerController = class(TObject)
   private
-    FDownloadSignedPdfUseCase: IDownloadSignedPdfUseCase;
-    FCallAdiutoApiUseCase: ICallAdiutoApiUseCase;
-    FHandleSignatureCallbackUseCase: IHandleSignatureCallbackUseCase;
+    FDownloadSignedPdfFileUseCase: IDownloadSignedPDFFileUseCase;
+    FCallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
+  // FHandleSignatureCallbackUseCase: IHandleSignatureCallbackUseCase;
+
   public
     [Path(rmPost, 'callback/url')]
-    procedure InsertCallbackPdfSignature(const [BodyParam]Callback: ICallbackDto);
+    procedure InsertCallbackPdfSignature(const [BodyParam] Callback: ICallbackDto);
 
     constructor Create(
-      const DownloadSignedPdfUseCase: IDownloadSignedPdfUseCase;
-      const CallAdiutoApiUseCase: ICallAdiutoApiUseCase;
-      const HandleSignatureCallbackUseCase: IHandleSignatureCallbackUseCase
-      );
+        const DownloadSignedPdfFileUseCase: IDownloadSignedPDFFileUseCase;
+        const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase
+    );
   end;
 
 implementation
@@ -55,15 +57,15 @@ uses
 { TCallbackApiServerController }
 
 constructor TCallbackApiServerController.Create(
-  const DownloadSignedPdfUseCase: IDownloadSignedPdfUseCase;
-  const CallAdiutoApiUseCase: ICallAdiutoApiUseCase;
-  const HandleSignatureCallbackUseCase: IHandleSignatureCallbackUseCase
-  );
+    const DownloadSignedPdfFileUseCase: IDownloadSignedPDFFileUseCase;
+    const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase
+);
 begin
   inherited Create;
-  FDownloadSignedPdfUseCase := Utilities.CheckNotNullAndSet(DownloadSignedPdfUseCase, 'DownloadSignedPdfUseCase');
-  FCallAdiutoApiUseCase := Utilities.CheckNotNullAndSet(CallAdiutoApiUseCase, 'CallAdiutoApiUseCase');
-  FHandleSignatureCallbackUseCase := Utilities.CheckNotNullAndSet(HandleSignatureCallbackUseCase, 'HandleSignatureCallbackUseCase');
+  FDownloadSignedPdfFileUseCase :=
+      Utilities.CheckNotNullAndSet(DownloadSignedPdfFileUseCase, 'DownloadSignedPdfFileUseCase');
+  FCallArchiveServiceApiUseCase :=
+      Utilities.CheckNotNullAndSet(CallArchiveServiceApiUseCase, 'CallArchiveServiceApiUseCase');
 end;
 
 procedure TCallbackApiServerController.InsertCallbackPdfSignature(const Callback: ICallbackDto);
@@ -73,7 +75,7 @@ begin
   try
     SignatureId := Callback.data.id;
 
-    FHandleSignatureCallbackUseCase.Run(SignatureId);
+    // FHandleSignatureCallbackUseCase.Run(SignatureId);
   except
     on E: Exception do
       raise EApiServer400.Create('Errore nella chiamata: ' + E.Message);
