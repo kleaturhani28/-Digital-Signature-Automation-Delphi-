@@ -84,6 +84,7 @@
         <VerInfo_Locale>1033</VerInfo_Locale>
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
+        <DCC_Define>SQLITE;$(DCC_Define)</DCC_Define>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2)'!=''">
         <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
@@ -144,6 +145,11 @@
         <DCCReference Include="C:\LibrariesDelphi\klethings\Fido.CommandLine.Intf.pas"/>
         <DCCReference Include="C:\LibrariesDelphi\klethings\Fido.CommandLine.pas"/>
         <None Include="Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateways.rcs"/>
+        <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLISTQUERY.sql"/>
+        <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_PDFBYIDQUERY.sql"/>
+        <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_CLIENT_SIGNATUREJOBREQUESTSUPDATECOMMAND.sql"/>
+        <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLOGLASTIDQUERY.sql"/>
+        <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_INSERTSIGNATUREJOBREQUESTSLOGCOMMAND.sql"/>
         <BuildConfiguration Include="Base">
             <Key>Base</Key>
         </BuildConfiguration>
@@ -192,6 +198,36 @@
                     </Platform>
                 </DeployFile>
                 <DeployFile LocalName="Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateways.rcs" Configuration="Debug" Class="ProjectFile">
+                    <Platform Name="Win32">
+                        <RemoteDir>.\</RemoteDir>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_CLIENT_SIGNATUREJOBREQUESTSUPDATECOMMAND.sql" Configuration="Debug" Class="ProjectFile">
+                    <Platform Name="Win32">
+                        <RemoteDir>.\</RemoteDir>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_INSERTSIGNATUREJOBREQUESTSLOGCOMMAND.sql" Configuration="Debug" Class="ProjectFile">
+                    <Platform Name="Win32">
+                        <RemoteDir>.\</RemoteDir>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_PDFBYIDQUERY.sql" Configuration="Debug" Class="ProjectFile">
+                    <Platform Name="Win32">
+                        <RemoteDir>.\</RemoteDir>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLISTQUERY.sql" Configuration="Debug" Class="ProjectFile">
+                    <Platform Name="Win32">
+                        <RemoteDir>.\</RemoteDir>
+                        <Overwrite>true</Overwrite>
+                    </Platform>
+                </DeployFile>
+                <DeployFile LocalName="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLOGLASTIDQUERY.sql" Configuration="Debug" Class="ProjectFile">
                     <Platform Name="Win32">
                         <RemoteDir>.\</RemoteDir>
                         <Overwrite>true</Overwrite>

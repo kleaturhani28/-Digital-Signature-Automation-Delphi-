@@ -88,7 +88,7 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequests,
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main,
@@ -234,30 +234,51 @@ begin
   Containers.RegisterVirtualStatement<ISignatureJobRequestsLogLastIdQuery>(Container);
 
   Container
-      .RegisterType<ISignatureOpenAPIInsertApiConfiguration>(
-          function: ISignatureOpenAPIInsertApiConfiguration
+      .RegisterType<ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration>(
+          function: ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration
           begin
             Result :=
-                TSignatureOpenAPIInsertApiConfiguration
+                TCreateSignatureDocumensoSiteDevelopersInsertApiConfiguration
                     .Create(FileIni.ReadString('Endpoints', 'SignaturePOST', Constants.Endpoint.UrlPOST), True, True);
           end)
       .AsSingleton;
-  Containers
-      .RegisterJSONClientApi<ISignatureOpenAPIInsertCommandApi, ISignatureOpenAPIInsertApiConfiguration>(Container);
+  Containers.RegisterJSONClientApi<
+      ICreateSignatureDocumensoSiteDevelopersInsertCommandApi,
+      ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration
+  >(Container);
+
+  Container
+      .RegisterType<ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration>(
+          function: ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration
+          begin
+            Result :=
+                TSendSignatureDocumensoSiteDevelopersInsertApiConfiguration
+                    .Create(FileIni.ReadString('Endpoints', 'SignaturePOST', Constants.Endpoint.UrlPOST), True, True);
+          end)
+      .AsSingleton;
+  Containers.RegisterJSONClientApi<
+      ISendSignatureDocumensoSiteDevelopersInsertCommandApi,
+      ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration
+  >(Container);
 
   // Entities
   Container.RegisterType<ISignatureJobRequestsLog, TSignatureJobRequestsLog>;
   Container.RegisterType<ISignatureJobRequests, TSignatureJobRequests>;
   //  Container.RegisterType<IAdiutoDoc, TAdiutoDoc>;
 
-  Container.RegisterType<Func<ISignatureJobRequests>>(
-      function: Func<ISignatureJobRequests>
-      begin
-        Result := function: ISignatureJobRequests begin Result := Container.Resolve<ISignatureJobRequests>; end;
-      end
-  );
+  //  Container.RegisterType<Func<ISignatureJobRequests>>(
+  //      function: Func<ISignatureJobRequests>
+  //      begin
+  //        Result := function: ISignatureJobRequests begin Result := Container.Resolve<ISignatureJobRequests>; end;
+  //      end
+  //  );
 
-  Container.RegisterType<IPDFFileSignature, IPDFFileSignature>;
+  Container.RegisterType<IPDFFileDocumensoSignature, TPDFFileDocumensoSignature>;
+  Container.RegisterType<IEnvelopeDistribute, TEnvelopeDistribute>;
+  Container.RegisterType<ISignMeta, TSignMeta>;
+  Container.RegisterType<ISignRecipient, TSignRecipient>;
+  Container.RegisterType<ISignField, TSignField>;
+  Container.RegisterType<IArchiveService, TArchiveService>;
 
   // Build the container
   Container.Build;

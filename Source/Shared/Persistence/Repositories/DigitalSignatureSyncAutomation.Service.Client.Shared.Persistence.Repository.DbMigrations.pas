@@ -58,7 +58,7 @@ begin
   Result := TCollections.CreateSet<string>;
   Query := TFDQuery.Create(nil);
   Query.Value.Connection := FDBConnections.GetCurrent;
-  Query.Value.Sql.Text := Format('select filename from GPH_dbmigrations',
+  Query.Value.Sql.Text := Format('select filename from dbmigrations',
     [FDatabaseName]);
   Query.Value.Open;
   while not Query.Value.Eof do
@@ -72,12 +72,12 @@ procedure TDatabaseMigrationsRepository.SaveDBMigration(const FileName: string);
 begin
 {$IFDEF SQLITE}
   FDBConnections.GetCurrent.ExecSql
-    (Format('insert into GPH_dbmigrations (filename) values("%s")',
+    (Format('insert into dbmigrations (filename) values("%s")',
     [FileName]));
 {$ENDIF}
 {$IFDEF SQLSERVER}
   FDBConnections.GetCurrent.ExecSql
-    (Format('insert into GPH_dbmigrations (filename) values(%s)',
+    (Format('insert into dbmigrations (filename) values(%s)',
     [FileName.QuotedString]));
 {$ENDIF}
 end;

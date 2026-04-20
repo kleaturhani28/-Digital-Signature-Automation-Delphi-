@@ -59,8 +59,6 @@ uses
   Fido.Db.Transaction,
   Fido.Db.Transaction.Handler.Intf,
   Fido.Db.ScriptRunner.Intf,
-  Fido.CommandLine.Intf,
-  Fido.CommandLine,
   Fido.Api.Server.Brook,
   Fido.Db.Migrations.Model.Intf,
   Fido.Db.Migrations.Model,
@@ -71,7 +69,6 @@ uses
   Fido.Redis.EventsDriven.Producer.PubSub,
   Redis.Client,
   Redis.NetLib.INDY,
-  VSoft.CommandLine.Options,
   Redis.Commons,
   Fido.Registration,
   Spring.Collections,
@@ -120,7 +117,9 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine.pas',
   DigitalSignatureSyncAutomation.Service.Client.Shared.Types in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Types.pas',
   DigitalSignatureSyncAutomation.Service.Client.Shared.Utils in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Utils.pas',
-  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas';
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas',
+  Fido.CommandLine.Intf in 'C:\LibrariesDelphi\klethings\Fido.CommandLine.Intf.pas',
+  Fido.CommandLine in 'C:\LibrariesDelphi\klethings\Fido.CommandLine.pas';
 
 var
   Server: IApiServer;
@@ -135,25 +134,23 @@ begin
   try
     Container := Shared.Make<TContainer>(TContainer.Create);
 
-    OpenAPIDocSignServiceClientRegistrations.RegisterCommandLine(Container);
+    DigitalSignatureSyncAutomationServiceClientRegistrations.RegisterCommandLine(Container);
     CommandLine := Container.Resolve<IFidoCommandLine>;
     CommandLine.Parse;
     if CommandLine.HasErrors then
       raise Exception.Create(CommandLine.ErrorText);
 
-    IniFile := Shared.Make<TMemIniFile>
-      (TMemIniFile.Create(Container.Resolve<IConfigOptions>.IniFileName));
+    IniFile := Shared.Make<TMemIniFile>(TMemIniFile.Create(Container.Resolve<IConfigOptions>.IniFileName));
 
     Registration.RegisterFramework(Container);
 
-    OpenAPIDocSignServiceClientRegistrations.Register(Container, IniFile);
+    DigitalSignatureSyncAutomationServiceClientRegistrations.Register(Container, IniFile);
 
     Container.Build;
 
     Utils.DbMigrations.Run(Container.Resolve<IDatabaseMigrationsModel>);
 
-    if Container.Resolve<IRunOptions>.CallBackServer then
-    begin
+    if Container.Resolve<IRunOptions>.CallBackServer then begin
       Server := Container.Resolve<IApiServer>;
       Server.RegisterResource(Container.Resolve<TCallbackApiServerController>);
       Server.RegisterResource(Container.Resolve<THealthApiServerController>);
@@ -165,13 +162,11 @@ begin
       ReadLn;
 {$ENDIF}
     end
-    else
-    begin
+    else begin
       Container.Resolve<IMainView>.Show;
     end;
   except
-    on E: Exception do
-    begin
+    on E: Exception do begin
       ExitCode := 1;
       Writeln(E.ClassName, ': ', E.Message);
     end;

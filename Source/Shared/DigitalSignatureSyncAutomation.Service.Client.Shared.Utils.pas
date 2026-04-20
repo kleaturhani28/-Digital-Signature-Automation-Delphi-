@@ -68,7 +68,7 @@ class procedure Utils.DbMigrations.Run(const MigrationsModel
 begin
 {$IF defined(SQLSERVER)}
   MigrationsModel.ExecSQL
-    ('if not exists (select * from sysobjects where name=''GPH_dbmigrations'' and xtype=''U'') create table GPH_dbmigrations (filename nvarchar(100) not null);');
+    ('if not exists (select * from sysobjects where name=''dbmigrations'' and xtype=''U'') create table dbmigrations (filename nvarchar(100) not null);');
 {$ENDIF}
 {$IF defined(SQLITE)}
   MigrationsModel.ExecSQL

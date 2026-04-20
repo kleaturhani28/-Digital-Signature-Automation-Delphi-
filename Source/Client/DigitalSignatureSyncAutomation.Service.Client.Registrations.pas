@@ -160,7 +160,7 @@ begin
   // Database
   MainDatabaseParams := Shared.Make<TStringList>(TStringList.Create);
 
-  FileIni.ReadSectionValues('Database', MainDatabaseParams);
+  FileIni.ReadSectionValues('Database_SQLITE', MainDatabaseParams);
 
   Container
       .RegisterType<TFireDacConnections>(
@@ -182,7 +182,7 @@ begin
   Container.RegisterType<IDatabaseMigrationsRepository>(
       function: IDatabaseMigrationsRepository
       begin
-        Result := TDatabaseMigrationsRepository.Create(Container.Resolve<TFireDacConnections>, 'OpenAPIDocSign.db');
+        Result := TDatabaseMigrationsRepository.Create(Container.Resolve<TFireDacConnections>, 'DigitalSignatureAutomation.db');
       end
   );
   Container.RegisterType<IDatabaseMigrationsModel>(
@@ -266,18 +266,19 @@ begin
   Container.RegisterType<ISignatureJobRequests, TSignatureJobRequests>;
   //  Container.RegisterType<IAdiutoDoc, TAdiutoDoc>;
 
-  Container.RegisterType<Func<ISignatureJobRequests>>(
-      function: Func<ISignatureJobRequests>
-      begin
-        Result := function: ISignatureJobRequests begin Result := Container.Resolve<ISignatureJobRequests>; end;
-      end
-  );
+  //  Container.RegisterType<Func<ISignatureJobRequests>>(
+  //      function: Func<ISignatureJobRequests>
+  //      begin
+  //        Result := function: ISignatureJobRequests begin Result := Container.Resolve<ISignatureJobRequests>; end;
+  //      end
+  //  );
 
   Container.RegisterType<IPDFFileDocumensoSignature, TPDFFileDocumensoSignature>;
   Container.RegisterType<IEnvelopeDistribute, TEnvelopeDistribute>;
   Container.RegisterType<ISignMeta, TSignMeta>;
   Container.RegisterType<ISignRecipient, TSignRecipient>;
   Container.RegisterType<ISignField, TSignField>;
+  Container.RegisterType<IArchiveService, TArchiveService>;
 
   // Build the container
   Container.Build;

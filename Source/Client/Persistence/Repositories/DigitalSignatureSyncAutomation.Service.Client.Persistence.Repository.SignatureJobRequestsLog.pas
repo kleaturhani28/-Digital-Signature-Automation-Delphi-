@@ -64,7 +64,7 @@ begin
   Guard.CheckNotNull(Value, 'SignatureRequestsLog is nil');
 
 {$IFDEF SQLITE}
-  NewID := FSignatureRequestsLogLastIdQuery.Open;
+  NewID := FSignatureJobRequestsLogLastIdQuery.Open;
 {$ENDIF}
   try
     if FInsertSignatureJobRequestsLogCommand.Execute(
