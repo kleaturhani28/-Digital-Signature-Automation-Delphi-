@@ -14,7 +14,11 @@ uses
   Spring.Logging,
   DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.PDFFileSignature.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine,
-  Fido.Utilities;
+  Fido.Utilities,
+  Fido.Http.Response,
+  JsonDataObjects,
+  Fido.DesignPatterns.Retries,
+  System.SysUtils;
 
 type
   TStartAsyncSignatureUseCase = class(TInterfacedObject, IStartAsyncSignatureUseCase)
@@ -28,7 +32,7 @@ type
     FLogger: ILogger;
     FID_Richieste_Firma: Integer;
     FEntityLogFactory: Func<ISignatureJobRequestsLog>;
-    FEntityFactory: Func<IPDFFileSignature>;
+    FEntityFactory: Func<IPDFFileDocumensoSignature>;
     FEntityJobRequestFactory: Func<ISignatureJobRequests>;
     FRunOptions: IRunOptions;
 
@@ -42,7 +46,7 @@ type
         const Logger: ILogger;
         const ID_Richieste_Firma: Integer;
         const EntityLogFactory: Func<ISignatureJobRequestsLog>;
-        const EntityFactory: Func<IPDFFileSignature>;
+        const EntityFactory: Func<IPDFFileDocumensoSignature>;
         const EntityJobRequestFactory: Func<ISignatureJobRequests>;
         const RunOptions: IRunOptions
     ); reintroduce;
@@ -59,7 +63,7 @@ constructor TStartAsyncSignatureUseCase.Create(
     const Logger: ILogger;
     const ID_Richieste_Firma: Integer;
     const EntityLogFactory: Func<ISignatureJobRequestsLog>;
-    const EntityFactory: Func<IPDFFileSignature>;
+    const EntityFactory: Func<IPDFFileDocumensoSignature>;
     const EntityJobRequestFactory: Func<ISignatureJobRequests>;
     const RunOptions: IRunOptions
 );
@@ -71,7 +75,7 @@ begin
   FRepositoryJobRequests := Utilities.CheckNotNullAndSet(RepositoryJobRequests, 'RepositoryJobRequests');
   FEntityLogFactory :=
       Utilities.CheckNotNullAndSet<Func<ISignatureJobRequestsLog>>(EntityLogFactory, 'EntityLogFactory');
-  FEntityFactory := Utilities.CheckNotNullAndSet<Func<IPDFFileSignature>>(EntityFactory, 'EntityFactory');
+  FEntityFactory := Utilities.CheckNotNullAndSet<Func<IPDFFileDocumensoSignature>>(EntityFactory, 'EntityFactory');
   FEntityJobRequestFactory :=
       Utilities.CheckNotNullAndSet<Func<ISignatureJobRequests>>(EntityJobRequestFactory, 'EntityJobRequestFactory');
   FRunOptions := Utilities.CheckNotNullAndSet(RunOptions, 'RunOptions');
@@ -101,11 +105,10 @@ begin
               FRepositoryAPI.Save(Entity, EntityRequest);
               FLogger.Info('Simulated execution for ID_Richieste_Firma: %d', [ID_Richieste_Firma]);
 
-              EntityLog := FRepositoryLog.New;
-              EntityLog.SetERROR_CODE('OPENAPI OK');
-              EntityLog.SetDATE_RUN(Now);
-              EntityLog.SetID_Signature_Requests(ID_Richieste_Firma);
-              FRepositoryLog.Store(EntityLog);
+              EntityLog := FRepositoryJobLog.New;
+              EntityLog.Setcode('OPENAPI OK');
+              EntityLog.Setjob_id(ID_Richieste_Firma);
+              FRepositoryJobLog.Store(EntityLog);
 
               Result := True;
             end,
@@ -114,12 +117,11 @@ begin
               Result := True;
               FLogger.Error('Attempt failed: %s', [E.Message]);
 
-              EntityLog := FRepositoryLog.New;
-              EntityLog.SetERROR_CODE('Attemp failed');
-              EntityLog.SetERROR_MESSAGE(E.Message);
-              EntityLog.SetDATE_RUN(Now);
-              EntityLog.SetID_Signature_Requests(ID_Richieste_Firma);
-              FRepositoryLog.Store(EntityLog);
+              EntityLog := FRepositoryJobLog.New;
+              EntityLog.Setcode('Attemp failed');
+              EntityLog.Setmessage(E.Message);
+              EntityLog.Setjob_id(ID_Richieste_Firma);
+              FRepositoryJobLog.Store(EntityLog);
             end,
             RetryCount,
             FRunOptions.RetryInterval
@@ -127,12 +129,11 @@ begin
 
   except
     on E: Exception do begin
-      EntityLog := FRepositoryLog.New;
-      EntityLog.SetERROR_CODE(Format('%d Attemps failed', [RetryCount]));
-      EntityLog.SetERROR_MESSAGE('Retry next round...');
-      EntityLog.SetDATE_RUN(Now);
-      EntityLog.SetID_Signature_Requests(ID_Richieste_Firma);
-      FRepositoryLog.Store(EntityLog);
+      EntityLog := FRepositoryJobLog.New;
+      EntityLog.Setcode(Format('%d Attemps failed', [RetryCount]));
+      EntityLog.Setmessage('Retry next round...');
+      EntityLog.Setjob_id(ID_Richieste_Firma);
+      FRepositoryJobLog.Store(EntityLog);
     end;
   end;
 end;

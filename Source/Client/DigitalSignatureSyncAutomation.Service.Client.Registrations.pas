@@ -234,16 +234,32 @@ begin
   Containers.RegisterVirtualStatement<ISignatureJobRequestsLogLastIdQuery>(Container);
 
   Container
-      .RegisterType<ISignatureOpenAPIInsertApiConfiguration>(
-          function: ISignatureOpenAPIInsertApiConfiguration
+      .RegisterType<ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration>(
+          function: ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration
           begin
             Result :=
-                TSignatureOpenAPIInsertApiConfiguration
+                TCreateSignatureDocumensoSiteDevelopersInsertApiConfiguration
                     .Create(FileIni.ReadString('Endpoints', 'SignaturePOST', Constants.Endpoint.UrlPOST), True, True);
           end)
       .AsSingleton;
-  Containers
-      .RegisterJSONClientApi<ISignatureOpenAPIInsertCommandApi, ISignatureOpenAPIInsertApiConfiguration>(Container);
+  Containers.RegisterJSONClientApi<
+      ICreateSignatureDocumensoSiteDevelopersInsertCommandApi,
+      ICreateSignatureDocumensoSiteDevelopersInsertApiConfiguration
+  >(Container);
+
+  Container
+      .RegisterType<ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration>(
+          function: ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration
+          begin
+            Result :=
+                TSendSignatureDocumensoSiteDevelopersInsertApiConfiguration
+                    .Create(FileIni.ReadString('Endpoints', 'SignaturePOST', Constants.Endpoint.UrlPOST), True, True);
+          end)
+      .AsSingleton;
+  Containers.RegisterJSONClientApi<
+      ISendSignatureDocumensoSiteDevelopersInsertCommandApi,
+      ISendSignatureDocumensoSiteDevelopersInsertApiConfiguration
+  >(Container);
 
   // Entities
   Container.RegisterType<ISignatureJobRequestsLog, TSignatureJobRequestsLog>;
@@ -257,7 +273,11 @@ begin
       end
   );
 
-  Container.RegisterType<IPDFFileSignature, IPDFFileSignature>;
+  Container.RegisterType<IPDFFileDocumensoSignature, TPDFFileDocumensoSignature>;
+  Container.RegisterType<IEnvelopeDistribute, TEnvelopeDistribute>;
+  Container.RegisterType<ISignMeta, TSignMeta>;
+  Container.RegisterType<ISignRecipient, TSignRecipient>;
+  Container.RegisterType<ISignField, TSignField>;
 
   // Build the container
   Container.Build;

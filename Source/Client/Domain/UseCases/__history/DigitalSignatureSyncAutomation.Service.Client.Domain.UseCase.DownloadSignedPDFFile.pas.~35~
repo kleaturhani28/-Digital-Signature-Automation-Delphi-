@@ -15,7 +15,12 @@ uses
   Fido.Http.Response.Intf,
   System.Classes,
   System.Net.HttpClient,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf;
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Utils,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Entity.SignatureJobRequestsLog.Intf,
+  Fido.DesignPatterns.Retries,
+  System.SysUtils,
+  System.IOUtils,
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants;
 
 type
 
@@ -27,7 +32,7 @@ type
   private
     FEntityJobRequestFactory: Func<ISignatureJobRequests>;
     FLogger: ILogger;
-    FPDFFileSignature: IPDFFileSignature;
+    FPDFFileSignature: IPDFFileDocumensoSignature;
     FRepositoryJobRequests: ISignatureJobRequestsRepository;
     FRepositoryJobLog: ISignatureJobRequestsLogRepository;
   public
@@ -69,8 +74,8 @@ var
   URL, Token: string;
   EntityLog: ISignatureJobRequestsLog;
 begin
-  EntityRequest := FRepositoryRequests.GetPDFByExternalId(ID_Richieste_Firma);
-  URL := Format('%s/signatures/%s/signedDocument', [Constants.Endpoint.UrlGET, EntityRequest.ExternalID]);
+  //  EntityRequest := FRepositoryJobRequests.GetPDFByExternalId(ID_Richieste_Firma);
+  URL := Format('%s/signatures/%s/signedDocument', [Constants.Endpoint.UrlGET, EntityRequest.id]); // externalid
 
   WebServer := Shared.Make(THTTPClient.Create);
   WebServer.SecureProtocols :=
@@ -92,20 +97,24 @@ begin
         begin
           PDFResponse := WebServer.Get(URL);
           if PDFResponse.StatusCode <> 200 then
-            raise EDownloadSignedPdfException.CreateFmt(
+            raise EDownloadSignedPDFFileUseCaseException.CreateFmt(
                 'HTTP Error: %d - %s (Content: %s)',
                 [PDFResponse.StatusCode, PDFResponse.StatusText, PDFResponse.ContentAsString]);
         end,
         function(const E: Exception): Boolean
         begin
-          FLogger.Warn('Signed PDF error downloading from "%s" and retry', [FEntityRequestFactory.ExternalID], E);
+          FLogger.Warn(
+              'Signed PDF error downloading from "%s" and retry',
+              [FEntityJobRequestFactory.id],
+              E
+          ); // external id
           result := True;
         end,
         MaxDownloadRetry,
         DownloadRetryTime
     );
 
-    PDFFileName := EntityRequest.FileInput;
+    PDFFileName := EntityRequest.signed_path;
 
     if not TDirectory.Exists(ExtractFilePath(PDFFileName)) then
       TDirectory.CreateDirectory(ExtractFilePath(PDFFileName));
@@ -118,12 +127,12 @@ begin
       raise Exception.CreateFmt('HTTP download PDF Error: File "%s" not found', [PDFFileName]);
   except
     on E: Exception do begin
-      EntityLog := FRepositoryLog.New;
-      EntityLog.SetERROR_CODE('DOWNLOAD ERROR');
-      EntityLog.SetERROR_MESSAGE(Format('FROM: %s - FILENAME: %s', [URL, PDFFileName, E.Message]));
-      EntityLog.SetDATE_RUN(Now);
-      EntityLog.SetID_Signature_Requests(-1);
-      FRepositoryLog.Store(EntityLog);
+      EntityLog := FRepositoryJobLog.New;
+      EntityLog.Setcode('DOWNLOAD ERROR');
+      EntityLog.Setmessage(Format('FROM: %s - FILENAME: %s', [URL, PDFFileName, E.Message]));
+      EntityLog.Setjob_id(-1);
+
+      FRepositoryJobLog.Store(EntityLog);
 
       raise;
     end;

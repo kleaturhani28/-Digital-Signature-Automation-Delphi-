@@ -32,7 +32,7 @@ type
   private
     FEntityJobRequestFactory: Func<ISignatureJobRequests>;
     FLogger: ILogger;
-    FPDFFileSignature: IPDFFileSignature;
+    FPDFFileDocumensoSignature: IPDFFileDocumensoSignature;
     FRepositoryJobRequests: ISignatureJobRequestsRepository;
     FRepositoryJobLog: ISignatureJobRequestsLogRepository;
   public

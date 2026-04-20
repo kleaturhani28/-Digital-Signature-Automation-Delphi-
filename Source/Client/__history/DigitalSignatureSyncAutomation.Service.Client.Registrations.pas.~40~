@@ -88,7 +88,7 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Repository.SignatureJobRequests,
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureSignerService.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequestsLog.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests,
+  DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateway.SignatureJobRequests.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.View.Main.Intf,
   DigitalSignatureSyncAutomation.Service.Client.Presentation.ViewModel.Main,
@@ -97,7 +97,7 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Presentation.Controller.Callback;
 
 type
-  OpenAPIDocSignServiceClientRegistrations = record
+  DigitalSignatureSyncAutomationServiceClientRegistrations = record
   public
     class procedure RegisterCommandLine(const Container: TContainer); static;
     class procedure Register(const Container: TContainer; const FileIni: TMemIniFile); static;
@@ -105,9 +105,9 @@ type
 
 implementation
 
-{ OpenAPIDocSignServiceClientRegistrations }
+{ DigitalSignatureSyncAutomationServiceClientRegistrations }
 
-class procedure OpenAPIDocSignServiceClientRegistrations.Register(
+class procedure DigitalSignatureSyncAutomationServiceClientRegistrations.Register(
     const Container: TContainer;
     const FileIni: TMemIniFile
 );
@@ -250,20 +250,22 @@ begin
   Container.RegisterType<ISignatureJobRequests, TSignatureJobRequests>;
   //  Container.RegisterType<IAdiutoDoc, TAdiutoDoc>;
 
-  Container.RegisterType<Func<ISignatureRequests>>(
-      function: Func<ISignatureRequests>
+  Container.RegisterType<Func<ISignatureJobRequests>>(
+      function: Func<ISignatureJobRequests>
       begin
-        Result := function: ISignatureRequests begin Result := Container.Resolve<ISignatureRequests>; end;
+        Result := function: ISignatureJobRequests begin Result := Container.Resolve<ISignatureJobRequests>; end;
       end
   );
 
-  Container.RegisterType<ISignaturePDF, TSignaturePDF>;
+  Container.RegisterType<IPDFFileSignature, IPDFFileSignature>;
 
   // Build the container
   Container.Build;
 end;
 
-class procedure OpenAPIDocSignServiceClientRegistrations.RegisterCommandLine(const Container: TContainer);
+class procedure DigitalSignatureSyncAutomationServiceClientRegistrations.RegisterCommandLine(
+    const Container: TContainer
+);
 var
   cmd: TCommandDefinition;
   option: IOptionDefinition;

@@ -32,7 +32,7 @@ type
     FLogger: ILogger;
     FID_Richieste_Firma: Integer;
     FEntityLogFactory: Func<ISignatureJobRequestsLog>;
-    FEntityFactory: Func<IPDFFileSignature>;
+    FEntityFactory: Func<IPDFFileDocumensoSignature>;
     FEntityJobRequestFactory: Func<ISignatureJobRequests>;
     FRunOptions: IRunOptions;
 
@@ -46,7 +46,7 @@ type
         const Logger: ILogger;
         const ID_Richieste_Firma: Integer;
         const EntityLogFactory: Func<ISignatureJobRequestsLog>;
-        const EntityFactory: Func<IPDFFileSignature>;
+        const EntityFactory: Func<IPDFFileDocumensoSignature>;
         const EntityJobRequestFactory: Func<ISignatureJobRequests>;
         const RunOptions: IRunOptions
     ); reintroduce;
@@ -63,7 +63,7 @@ constructor TStartAsyncSignatureUseCase.Create(
     const Logger: ILogger;
     const ID_Richieste_Firma: Integer;
     const EntityLogFactory: Func<ISignatureJobRequestsLog>;
-    const EntityFactory: Func<IPDFFileSignature>;
+    const EntityFactory: Func<IPDFFileDocumensoSignature>;
     const EntityJobRequestFactory: Func<ISignatureJobRequests>;
     const RunOptions: IRunOptions
 );
@@ -75,7 +75,7 @@ begin
   FRepositoryJobRequests := Utilities.CheckNotNullAndSet(RepositoryJobRequests, 'RepositoryJobRequests');
   FEntityLogFactory :=
       Utilities.CheckNotNullAndSet<Func<ISignatureJobRequestsLog>>(EntityLogFactory, 'EntityLogFactory');
-  FEntityFactory := Utilities.CheckNotNullAndSet<Func<IPDFFileSignature>>(EntityFactory, 'EntityFactory');
+  FEntityFactory := Utilities.CheckNotNullAndSet<Func<IPDFFileDocumensoSignature>>(EntityFactory, 'EntityFactory');
   FEntityJobRequestFactory :=
       Utilities.CheckNotNullAndSet<Func<ISignatureJobRequests>>(EntityJobRequestFactory, 'EntityJobRequestFactory');
   FRunOptions := Utilities.CheckNotNullAndSet(RunOptions, 'RunOptions');
@@ -84,7 +84,7 @@ end;
 function TStartAsyncSignatureUseCase.Run(const ID_Richieste_Firma: Integer): Boolean;
 var
   EntityLog: ISignatureJobRequestsLog;
-  Entity: IPDFFileSignature;
+  Entity: IPDFFileDocumensoSignature;
   EntityRequest: ISignatureJobRequests;
   Response: THttpResponse;
   JsonStr: string;
