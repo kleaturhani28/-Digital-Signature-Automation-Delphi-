@@ -17,6 +17,7 @@ type
     Fid: Integer;
     Flast_error: string;
     Fmax_attempts: Integer;
+    Fexternal_id: string;
     Fsigned_at: TDateTime;
     Fsigned_path: string;
     Fsourcepath: string;
@@ -32,7 +33,9 @@ type
     function signed_path: string;
     function sourcepath: string;
     function status: TSignatureJobRequestsStatus;
+    function external_id: string;
 
+    procedure Setexternal_id(const Value: string);
     procedure Setattempts(const Value: Integer);
     procedure Setcreated_at(const Value: TDateTime);
     procedure Setid(const Value: Integer);
@@ -73,6 +76,11 @@ begin
   result := Fcreated_at;
 end;
 
+function TSignatureJobRequests.external_id: string;
+begin
+  result := Fexternal_id;
+end;
+
 function TSignatureJobRequests.id: Integer;
 begin
   result := Fid;
@@ -96,6 +104,11 @@ end;
 procedure TSignatureJobRequests.Setcreated_at(const Value: TDateTime);
 begin
   Fcreated_at := Value;
+end;
+
+procedure TSignatureJobRequests.Setexternal_id(const Value: string);
+begin
+  Fexternal_id := Value;
 end;
 
 procedure TSignatureJobRequests.Setid(const Value: Integer);

@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Callback.Domain.Repository.CallbackRequest.Intf;
+
+interface
+
+implementation
+
+end.

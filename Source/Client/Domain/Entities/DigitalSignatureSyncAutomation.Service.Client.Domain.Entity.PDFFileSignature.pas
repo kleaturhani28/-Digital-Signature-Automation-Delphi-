@@ -95,6 +95,7 @@ type
     FRecipientsFactory: Func<ISignRecipient>;
     FMeta: ISignMeta;
     FPdfFilePath: string;
+    FExternalId: string;
 
   public
     function DocumentType: string;
@@ -103,7 +104,9 @@ type
     function AddRecipients: ISignRecipient;
     function Meta: ISignMeta;
     function PdfFilePath: string;
+    function ExternalId: string;
 
+    procedure SetExternalId(const Value: string);
     procedure SetMeta(const Value: ISignMeta);
     procedure SetPdfFilePath(const Value: string);
     procedure SetDocumentType(const Value: string);
@@ -135,6 +138,11 @@ begin
   result := FDocumentType;
 end;
 
+function TPDFFileDocumensoSignature.ExternalId: string;
+begin
+  result := FExternalId;
+end;
+
 function TPDFFileDocumensoSignature.Meta: ISignMeta;
 begin
   result := FMeta;
@@ -153,6 +161,11 @@ end;
 procedure TPDFFileDocumensoSignature.SetDocumentType(const Value: string);
 begin
   FDocumentType := Value;
+end;
+
+procedure TPDFFileDocumensoSignature.SetExternalId(const Value: string);
+begin
+  FExternalId := Value;
 end;
 
 procedure TPDFFileDocumensoSignature.SetMeta(const Value: ISignMeta);

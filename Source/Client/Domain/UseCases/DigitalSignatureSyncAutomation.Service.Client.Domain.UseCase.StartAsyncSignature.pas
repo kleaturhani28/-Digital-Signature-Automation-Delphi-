@@ -30,21 +30,21 @@ type
     FRepositoryAPI: ISignatureSignerServiceRepository;
     FRepositoryJobRequests: ISignatureJobRequestsRepository;
     FLogger: ILogger;
-    FID_Richieste_Firma: Integer;
+    FJobId: Integer;
     FEntityLogFactory: Func<ISignatureJobRequestsLog>;
     FEntityFactory: Func<IPDFFileDocumensoSignature>;
     FEntityJobRequestFactory: Func<ISignatureJobRequests>;
     FRunOptions: IRunOptions;
 
   public
-    function Run(const ID_Richieste_Firma: Integer): Boolean;
+    function Run(const JobId: Integer): Boolean;
 
     constructor Create(
         const RepositoryJobLog: ISignatureJobRequestsLogRepository;
         const RepositoryAPI: ISignatureSignerServiceRepository;
         const RepositoryJobRequests: ISignatureJobRequestsRepository;
         const Logger: ILogger;
-        const ID_Richieste_Firma: Integer;
+        const JobId: Integer;
         const EntityLogFactory: Func<ISignatureJobRequestsLog>;
         const EntityFactory: Func<IPDFFileDocumensoSignature>;
         const EntityJobRequestFactory: Func<ISignatureJobRequests>;
@@ -61,7 +61,7 @@ constructor TStartAsyncSignatureUseCase.Create(
     const RepositoryAPI: ISignatureSignerServiceRepository;
     const RepositoryJobRequests: ISignatureJobRequestsRepository;
     const Logger: ILogger;
-    const ID_Richieste_Firma: Integer;
+    const JobId: Integer;
     const EntityLogFactory: Func<ISignatureJobRequestsLog>;
     const EntityFactory: Func<IPDFFileDocumensoSignature>;
     const EntityJobRequestFactory: Func<ISignatureJobRequests>;
@@ -81,7 +81,7 @@ begin
   FRunOptions := Utilities.CheckNotNullAndSet(RunOptions, 'RunOptions');
 end;
 
-function TStartAsyncSignatureUseCase.Run(const ID_Richieste_Firma: Integer): Boolean;
+function TStartAsyncSignatureUseCase.Run(const JobId: Integer): Boolean;
 var
   EntityLog: ISignatureJobRequestsLog;
   Entity: IPDFFileDocumensoSignature;
@@ -93,9 +93,7 @@ var
 begin
   Result := False;
 
-  FID_Richieste_Firma := ID_Richieste_Firma;
-
-  EntityRequest := FRepositoryJobRequests.GetPDFById(FID_Richieste_Firma);
+  EntityRequest := FRepositoryJobRequests.GetPDFById(JobId);
   Entity := FEntityFactory();
   try
     Result :=
@@ -103,11 +101,11 @@ begin
             function: Boolean
             begin
               FRepositoryAPI.Save(Entity, EntityRequest);
-              FLogger.Info('Simulated execution for ID_Richieste_Firma: %d', [ID_Richieste_Firma]);
+              FLogger.Info('Simulated execution for JobId: %d', [JobId]);
 
               EntityLog := FRepositoryJobLog.New;
-              EntityLog.Setcode('OPENAPI OK');
-              EntityLog.Setjob_id(ID_Richieste_Firma);
+              EntityLog.Setcode('DOCUMENSO OK');
+              EntityLog.Setjob_id(JobId);
               FRepositoryJobLog.Store(EntityLog);
 
               Result := True;
@@ -120,7 +118,7 @@ begin
               EntityLog := FRepositoryJobLog.New;
               EntityLog.Setcode('Attemp failed');
               EntityLog.Setmessage(E.Message);
-              EntityLog.Setjob_id(ID_Richieste_Firma);
+              EntityLog.Setjob_id(JobId);
               FRepositoryJobLog.Store(EntityLog);
             end,
             RetryCount,
@@ -132,7 +130,7 @@ begin
       EntityLog := FRepositoryJobLog.New;
       EntityLog.Setcode(Format('%d Attemps failed', [RetryCount]));
       EntityLog.Setmessage('Retry next round...');
-      EntityLog.Setjob_id(ID_Richieste_Firma);
+      EntityLog.Setjob_id(JobId);
       FRepositoryJobLog.Store(EntityLog);
     end;
   end;

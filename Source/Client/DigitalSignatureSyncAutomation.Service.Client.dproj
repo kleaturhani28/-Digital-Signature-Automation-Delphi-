@@ -85,6 +85,7 @@
         <Manifest_File>(None)</Manifest_File>
         <AppDPIAwarenessMode>none</AppDPIAwarenessMode>
         <DCC_Define>SQLITE;$(DCC_Define)</DCC_Define>
+        <Debugger_RunParams>-async:true</Debugger_RunParams>
     </PropertyGroup>
     <PropertyGroup Condition="'$(Cfg_2)'!=''">
         <DCC_LocalDebugSymbols>false</DCC_LocalDebugSymbols>
@@ -144,6 +145,10 @@
         <DCCReference Include="..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas"/>
         <DCCReference Include="C:\LibrariesDelphi\klethings\Fido.CommandLine.Intf.pas"/>
         <DCCReference Include="C:\LibrariesDelphi\klethings\Fido.CommandLine.pas"/>
+        <DCCReference Include="..\Callback\Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.Intf.pas"/>
+        <DCCReference Include="..\Callback\Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.pas"/>
+        <DCCReference Include="Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback.Intf.pas"/>
+        <DCCReference Include="Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback.pas"/>
         <None Include="Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Client.Persistence.Gateways.rcs"/>
         <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_SIGNATUREJOBREQUESTSLISTQUERY.sql"/>
         <None Include="Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CLIENT_PDFBYIDQUERY.sql"/>

@@ -61,7 +61,6 @@ end;
 procedure TLoopPDFFileSignatureExecutionUseCase.Run;
 var
   List: IReadOnlyList<ISignatureJobRequests>;
-  IsMaxLimitReached: Boolean;
 begin
   List := FRepository.GetList;
 
@@ -69,17 +68,65 @@ begin
       procedure(const SignatureRequests: ISignatureJobRequests)
       var
         SignatureRequestsConcrete: ISignatureJobRequests;
+        DownloadedFilePath: string;
+        IsStartedSignature: Boolean;
+        IsArchivedPdfFile: Boolean;
       begin
         SignatureRequestsConcrete := SignatureRequests;
 
-        IsMaxLimitReached := FReachRunMaxLimitUseCase.Run(SignatureRequestsConcrete);
-
-        if not IsMaxLimitReached then begin
-          SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsProcessing);
-          SignatureRequestsConcrete.Setsigned_at(Now);
+        if FReachRunMaxLimitUseCase.Run(SignatureRequestsConcrete) then begin
+          SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsFailed);
+          SignatureRequestsConcrete.Setlast_error('Max attempts reached');
           FRepository.Update(SignatureRequestsConcrete);
+          Exit;
+        end;
 
-          FStartAsyncSignatureUseCase.Run(SignatureRequestsConcrete.ID);
+        case SignatureRequestsConcrete.status of
+          sjrsPending: begin
+            SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsProcessing);
+            FRepository.Update(SignatureRequestsConcrete);
+
+            IsStartedSignature := FStartAsyncSignatureUseCase.Run(SignatureRequestsConcrete.id);
+
+            if not IsStartedSignature then begin
+              SignatureRequestsConcrete.Setattempts(SignatureRequestsConcrete.attempts + 1);
+
+              if FReachRunMaxLimitUseCase.Run(SignatureRequestsConcrete) then
+                SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsFailed)
+              else
+                SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsPending);
+
+              SignatureRequestsConcrete.Setlast_error('Unable to start async signature');
+              FRepository.Update(SignatureRequestsConcrete);
+            end;
+
+          end;
+
+          sjrsProcessing: begin
+            DownloadedFilePath := FDownloadSignedPDFFileUseCase.Run(SignatureRequestsConcrete.id);
+
+            if DownloadedFilePath <> '' then begin
+              IsArchivedPdfFile := FCallArchiveServiceApiUseCase.Run(DownloadedFilePath, SignatureRequestsConcrete.id);
+
+              if IsArchivedPdfFile then begin
+                SignatureRequestsConcrete.Setsigned_path(DownloadedFilePath);
+                SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsSigned);
+                SignatureRequestsConcrete.Setsigned_at(Now);
+                SignatureRequestsConcrete.Setlast_error('');
+                FRepository.Update(SignatureRequestsConcrete);
+              end
+              else begin
+                SignatureRequestsConcrete.Setattempts(SignatureRequestsConcrete.attempts + 1);
+                SignatureRequestsConcrete.Setlast_error('ArchiveService failed');
+
+                if FReachRunMaxLimitUseCase.Run(SignatureRequestsConcrete) then
+                  SignatureRequestsConcrete.Setstatus(TSignatureJobRequestsStatus.sjrsFailed);
+
+                FRepository.Update(SignatureRequestsConcrete);
+              end;
+
+            end;
+          end;
         end;
       end
   );

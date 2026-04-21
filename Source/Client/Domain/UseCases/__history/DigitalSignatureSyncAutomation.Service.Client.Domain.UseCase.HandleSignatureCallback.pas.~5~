@@ -1,0 +1,56 @@
+unit DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback;
+
+interface
+
+uses
+  Fido.Utilities,
+  SysUtils,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.Repository.SignatureJobRequests.Intf;
+
+type
+  THandleSignatureCallbackUseCase = class(TInterfacedObject, IHandleSignatureCallbackUseCase)
+  private
+    FDownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
+    FCallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
+    FRepository: ISignatureJobRequestsRepository;
+  public
+    procedure Run(const SignatureId: string);
+
+    constructor Create(
+        const DownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
+        const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
+        const Repository: ISignatureJobRequestsRepository
+    );
+  end;
+
+implementation
+
+constructor THandleSignatureCallbackUseCase.Create(
+    const DownloadSignedPDFFileUseCase: IDownloadSignedPDFFileUseCase;
+    const CallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
+    const Repository: ISignatureJobRequestsRepository
+);
+begin
+  inherited Create;
+  FDownloadSignedPdfUseCase := Utilities.CheckNotNullAndSet(DownloadSignedPdfUseCase, 'DownloadSignedPdfUseCase');
+  FCallArchiveServiceApiUseCase := Utilities.CheckNotNullAndSet(CallAdiutoApiUseCase, 'CallAdiutoApiUseCase');
+  FRepository := Utilities.CheckNotNullAndSet(Repository, 'Repository');
+end;
+
+procedure THandleSignatureCallbackUseCase.Run(const SignatureId: string);
+var
+  SignatureRequest: ISignatureRequests;
+begin
+  FDownloadSignedPdfUseCase.Run(SignatureId);
+
+  SignatureRequest := FRepository.GetPDFByExternalId(SignatureId);
+
+  FCallAdiutoApiUseCase
+      .Run(SignatureRequest.Family, SignatureRequest.Fidd, SignatureRequest.FileInput, SignatureRequest.UpdateFields);
+
+  SignatureRequest.SetStato(2);
+  FRepository.Update(SignatureRequest);
+end;
+
+end.

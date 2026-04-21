@@ -1,0 +1,32 @@
+program DigitalSignatureSyncAutomation.Service.Callback;
+
+{$APPTYPE CONSOLE}
+
+{$R *.res}
+
+uses
+  System.SysUtils,
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.Intf in 'Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback in 'Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.UseCase.CallbackNotification.Intf in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Callback.Domain.UseCase.CallbackNotification.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.UseCase.CallbackNotification in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Callback.Domain.UseCase.CallbackNotification.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.Repository.CallbackRequest.Intf in 'Domain\DigitalSignatureSyncAutomation.Service.Callback.Domain.Repository.CallbackRequest.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Persistence.Repository.CallbackRequest in 'Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Callback.Persistence.Repository.CallbackRequest.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Persistence.Gateway.Callback.Intf in 'Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Callback.Persistence.Gateway.Callback.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Presentation.Consumer.IDReady in 'Presentation\Consumers\DigitalSignatureSyncAutomation.Service.Callback.Presentation.Consumer.IDReady.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Presentation.Controller.Health in 'Presentation\Controller\DigitalSignatureSyncAutomation.Service.Callback.Presentation.Controller.Health.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Constants in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations in '..\Shared\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Types in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Types.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Shared.Utils in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Utils.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Registrations in 'DigitalSignatureSyncAutomation.Service.Callback.Registrations.pas';
+
+begin
+  try
+    { TODO -oUser -cConsole Main : Insert code here }
+  except
+    on E: Exception do
+      Writeln(E.ClassName, ': ', E.Message);
+  end;
+end.

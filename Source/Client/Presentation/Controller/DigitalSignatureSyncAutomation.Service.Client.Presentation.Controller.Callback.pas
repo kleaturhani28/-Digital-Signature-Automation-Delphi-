@@ -17,12 +17,13 @@ uses
   Fido.JSON.Marshalling,
   DigitalSignatureSyncAutomation.Service.Client.Shared.Constants,
   DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.DownloadSignedPDFFile.Intf,
-  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf;
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.CallArchiveServiceApi.Intf,
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback.Intf;
 
 type
   {$M+}
   IData = interface(IInvokable)
-    function id: string;
+    function uuid: string;
   end;
 
   ICallbackDto = interface(IInvokable)
@@ -37,7 +38,7 @@ type
   private
     FDownloadSignedPdfFileUseCase: IDownloadSignedPDFFileUseCase;
     FCallArchiveServiceApiUseCase: ICallArchiveServiceApiUseCase;
-  // FHandleSignatureCallbackUseCase: IHandleSignatureCallbackUseCase;
+    FHandleSignatureCallbackUseCase: IHandleSignatureCallbackUseCase;
 
   public
     [Path(rmPost, 'callback/url')]
@@ -73,9 +74,9 @@ var
   SignatureId: string;
 begin
   try
-    SignatureId := Callback.data.id;
+    SignatureId := Callback.data.uuid;
 
-    // FHandleSignatureCallbackUseCase.Run(SignatureId);
+    FHandleSignatureCallbackUseCase.Run(SignatureId);
   except
     on E: Exception do
       raise EApiServer400.Create('Errore nella chiamata: ' + E.Message);

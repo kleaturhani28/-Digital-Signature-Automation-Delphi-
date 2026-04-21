@@ -1,0 +1,72 @@
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Error","Type":"Text","Message":"Redis not ready... ","Exception":{"Message":"Socket Error # 10061\r\nConnection refused."},"Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Error","Type":"Text","Message":"Redis not ready... ","Exception":{"Message":"Socket Error # 10061\r\nConnection refused."},"Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Error","Type":"Text","Message":"Redis not ready... ","Exception":{"Message":"Socket Error # 10061\r\nConnection refused."},"Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Container built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Subscriber created","Tag":0}
+{"Level":"Info","Type":"Text","Message":"FireDAC cursor ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Container built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Subscriber created","Tag":0}
+{"Level":"Info","Type":"Text","Message":"FireDAC cursor ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Migrations done","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Api server built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Health controller ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Consumer ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Container built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Subscriber created","Tag":0}
+{"Level":"Info","Type":"Text","Message":"FireDAC cursor ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Container built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Subscriber created","Tag":0}
+{"Level":"Info","Type":"Text","Message":"FireDAC cursor ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Container built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Subscriber created","Tag":0}
+{"Level":"Info","Type":"Text","Message":"FireDAC cursor ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Api server built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Health controller ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Consumer ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"WebServer active","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Container built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Subscriber created","Tag":0}
+{"Level":"Info","Type":"Text","Message":"FireDAC cursor ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Api server built","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Health controller ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Consumer ok","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis check...","Tag":0}
+{"Level":"Info","Type":"Text","Message":"Redis ready","Tag":0}
+{"Level":"Info","Type":"Text","Message":"WebServer active","Tag":0}

@@ -1,0 +1,48 @@
+﻿<Project xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+    <PropertyGroup>
+        <ProjectGuid>{DDF1C4CB-737A-4F34-A8D0-8B888CDE8673}</ProjectGuid>
+    </PropertyGroup>
+    <ItemGroup>
+        <Projects Include="Client\DigitalSignatureSyncAutomation.Service.Client.dproj">
+            <Dependencies/>
+        </Projects>
+        <Projects Include="Callback\DigitalSignatureSyncAutomation.Service.Callback.dproj">
+            <Dependencies/>
+        </Projects>
+    </ItemGroup>
+    <ProjectExtensions>
+        <Borland.Personality>Default.Personality.12</Borland.Personality>
+        <Borland.ProjectType/>
+        <BorlandProject>
+            <Default.Personality/>
+        </BorlandProject>
+    </ProjectExtensions>
+    <Target Name="DigitalSignatureSyncAutomation_Service_Client">
+        <MSBuild Projects="Client\DigitalSignatureSyncAutomation.Service.Client.dproj"/>
+    </Target>
+    <Target Name="DigitalSignatureSyncAutomation_Service_Client:Clean">
+        <MSBuild Projects="Client\DigitalSignatureSyncAutomation.Service.Client.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DigitalSignatureSyncAutomation_Service_Client:Make">
+        <MSBuild Projects="Client\DigitalSignatureSyncAutomation.Service.Client.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="DigitalSignatureSyncAutomation_Service_Callback">
+        <MSBuild Projects="Callback\DigitalSignatureSyncAutomation.Service.Callback.dproj"/>
+    </Target>
+    <Target Name="DigitalSignatureSyncAutomation_Service_Callback:Clean">
+        <MSBuild Projects="Callback\DigitalSignatureSyncAutomation.Service.Callback.dproj" Targets="Clean"/>
+    </Target>
+    <Target Name="DigitalSignatureSyncAutomation_Service_Callback:Make">
+        <MSBuild Projects="Callback\DigitalSignatureSyncAutomation.Service.Callback.dproj" Targets="Make"/>
+    </Target>
+    <Target Name="Build">
+        <CallTarget Targets="DigitalSignatureSyncAutomation_Service_Client;DigitalSignatureSyncAutomation_Service_Callback"/>
+    </Target>
+    <Target Name="Clean">
+        <CallTarget Targets="DigitalSignatureSyncAutomation_Service_Client:Clean;DigitalSignatureSyncAutomation_Service_Callback:Clean"/>
+    </Target>
+    <Target Name="Make">
+        <CallTarget Targets="DigitalSignatureSyncAutomation_Service_Client:Make;DigitalSignatureSyncAutomation_Service_Callback:Make"/>
+    </Target>
+    <Import Project="$(BDS)\Bin\CodeGear.Group.Targets" Condition="Exists('$(BDS)\Bin\CodeGear.Group.Targets')"/>
+</Project>

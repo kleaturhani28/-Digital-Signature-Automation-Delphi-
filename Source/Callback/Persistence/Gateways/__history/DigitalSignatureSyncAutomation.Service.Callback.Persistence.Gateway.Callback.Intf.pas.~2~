@@ -1,0 +1,29 @@
+unit DigitalSignatureSyncAutomation.Service.Callback.Persistence.Gateway.Callback.Intf;
+
+interface
+
+uses
+  Fido.VirtualQuery.Intf,
+  Spring.Collections,
+  Spring,
+  Fido.VirtualQuery.Attributes,
+  Fido.VirtualStatement.Attributes,
+  Fido.Virtual.Attributes,
+  Fido.VirtualStatement.Intf;
+
+type
+  ICallbackEntityDTO = interface(IInvokable)
+    ['{56AF4F4A-45FA-41ED-8E6A-44F24BB058C2}']
+    function UUID: string;
+    function callback: string;
+  end;
+
+  [SQLResource('DEXA_SERVICE_CALLBACK_CALLBACKENTITYDOCBYIDQUERY')]
+  ICallbackEntityDocByIDQuery = interface(IVirtualQuery)
+    ['{1442ECC8-50B0-4C12-9ABA-843E4B0A4E2E}']
+    function Open(const UUID: string): IReadOnlyList<ICallbackEntityDTO>;
+  end;
+
+implementation
+
+end.

@@ -10,15 +10,58 @@ uses
   Spring;
 
 type
+
+  ISubscribeOptions = interface(IInvokable)
+    ['{F3975A6D-0CF7-4736-9C31-A709BBAB08F3}']
+    function EndPointUrl: string;
+    function Variable: string;
+    function Message: string;
+    function UUID: string;
+
+    procedure SetEndPointUrl(const Value: string);
+    procedure SetVariable(const Value: string);
+    procedure SetMessage(const Value: string);
+    procedure SetUUID(const Value: string);
+  end;
+
+  TSubscribeOptions = class(TInterfacedObject, ISubscribeOptions)
+  private
+    FEndPointUrl: string;
+    FVariable: string;
+    FMessage: string;
+    FUUID: string;
+  public
+    function EndPointUrl: string;
+    function Variable: string;
+    function Message: string;
+    function UUID: string;
+
+    procedure SetEndPointUrl(const Value: string);
+    procedure SetVariable(const Value: string);
+    procedure SetMessage(const Value: string);
+    procedure SetUUID(const Value: string);
+
+  end;
+
   IRunOptions = interface(IInvokable)
     ['{DCDDEADB-1A3A-4C14-A394-FB62FF18A91A}']
     function RetryInterval: Integer;
     procedure SetRetryInterval(const Value: Integer);
-    function CallbackServer: Boolean;
 
+    function CallbackServer: Boolean;
     procedure SetCallbackServer(const Value: Boolean);
+
     function ProtocolReaderAddress: string;
     procedure SetProtocolReaderAddress(const Value: string);
+
+    function RunWithGUI: Boolean;
+    procedure SetRunWithGUI(const Value: Boolean);
+
+    function ProtocolReaderPort: Integer;
+    procedure SetProtocolReaderPort(const Value: Integer);
+
+    function UUID: string;
+    procedure SetUUID(const Value: string);
   end;
 
   TRunOptions = class(TInterfacedObject, IRunOptions)
@@ -26,14 +69,27 @@ type
     FRetryInterval: TImmutable<Integer>;
     FProtocolReaderAddress: TImmutable<string>;
     FCallbackServer: Boolean;
+    FRunWithGUI: TImmutable<Boolean>;
+    FProtocolReaderPort: TImmutable<Integer>;
+    FUUID: string;
+
   public
     function RetryInterval: Integer;
     procedure SetRetryInterval(const Value: Integer);
-    function CallbackServer: Boolean;
 
+    function CallbackServer: Boolean;
     procedure SetCallbackServer(const Value: Boolean);
+
     function ProtocolReaderAddress: string;
+    function ProtocolReaderPort: Integer;
+    function RunWithGUI: Boolean;
+
     procedure SetProtocolReaderAddress(const Value: string);
+    procedure SetProtocolReaderPort(const Value: Integer);
+    procedure SetRunWithGUI(const Value: Boolean);
+    procedure SetUUID(const Value: string);
+
+    function UUID: string;
   end;
 
   IHelpOptions = interface(IInvokable)
@@ -86,8 +142,7 @@ end;
 function TConfigOptions.IniFileName: string;
 begin
   if string(FIniFileName).Trim.IsEmpty then
-    result := TPath.ChangeExtension(TPath.Combine(TPath.GetLibraryPath,
-      TPath.GetFileName(ParamStr(0))), '.ini')
+    result := TPath.ChangeExtension(TPath.Combine(TPath.GetLibraryPath, TPath.GetFileName(ParamStr(0))), '.ini')
   else
     result := FIniFileName;
 end;
@@ -95,8 +150,7 @@ end;
 function TConfigOptions.LogFileName: string;
 begin
   if string(FLogFileName).Trim.IsEmpty then
-    result := TPath.ChangeExtension(TPath.Combine(TPath.GetLibraryPath,
-      TPath.GetFileName(ParamStr(0))), '.log')
+    result := TPath.ChangeExtension(TPath.Combine(TPath.GetLibraryPath, TPath.GetFileName(ParamStr(0))), '.log')
   else
     result := FLogFileName;
 end;
@@ -129,10 +183,15 @@ var
 begin
   pa := FProtocolReaderAddress;
   if pa.Trim.IsEmpty then
-    result := 'esignature.openapi.com'
+    result := 'app.documenso.com'
   else
     result := FProtocolReaderAddress;
 
+end;
+
+function TRunOptions.ProtocolReaderPort: Integer;
+begin
+  result := FProtocolReaderPort;
 end;
 
 function TRunOptions.RetryInterval: Integer;
@@ -143,14 +202,81 @@ begin
     result := Integer(FRetryInterval) * 1000;
 end;
 
+function TRunOptions.RunWithGUI: Boolean;
+begin
+  result := FRunWithGUI;
+end;
+
 procedure TRunOptions.SetProtocolReaderAddress(const Value: string);
 begin
   FProtocolReaderAddress := Value;
 end;
 
+procedure TRunOptions.SetProtocolReaderPort(const Value: Integer);
+begin
+  FProtocolReaderPort := Value;
+end;
+
 procedure TRunOptions.SetRetryInterval(const Value: Integer);
 begin
   FRetryInterval := Value;
+end;
+
+procedure TRunOptions.SetRunWithGUI(const Value: Boolean);
+begin
+  FRunWithGUI := Value;
+end;
+
+procedure TRunOptions.SetUUID(const Value: string);
+begin
+  FUUID := Value;
+end;
+
+function TRunOptions.UUID: string;
+begin
+  result := FUUID;
+end;
+
+{ TSubscribeOptions }
+
+function TSubscribeOptions.EndPointUrl: string;
+begin
+  result := FEndPointUrl;
+end;
+
+function TSubscribeOptions.Message: string;
+begin
+  result := FMessage;
+end;
+
+procedure TSubscribeOptions.SetEndPointUrl(const Value: string);
+begin
+  FEndPointUrl := Value;
+end;
+
+procedure TSubscribeOptions.SetMessage(const Value: string);
+begin
+  FMessage := Value;
+end;
+
+procedure TSubscribeOptions.SetUUID(const Value: string);
+begin
+  FUUID := Value;
+end;
+
+procedure TSubscribeOptions.SetVariable(const Value: string);
+begin
+  FVariable := Value;
+end;
+
+function TSubscribeOptions.UUID: string;
+begin
+  result := FUUID;
+end;
+
+function TSubscribeOptions.Variable: string;
+begin
+  result := FVariable;
 end;
 
 end.

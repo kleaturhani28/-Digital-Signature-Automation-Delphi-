@@ -17,6 +17,7 @@ type
     function status: TSignatureJobRequestsStatus;
     function attempts: integer;
     function max_attempts: integer;
+    function external_id: string;
     function signed_path: string;
     function last_error: string;
     function created_at: TDateTime;
@@ -27,6 +28,7 @@ type
     procedure Setstatus(const Value: TSignatureJobRequestsStatus);
     procedure Setattempts(const Value: Integer);
     procedure Setmax_attempts(const Value: integer);
+    procedure Setexternal_id(const Value: string);
     procedure Setsigned_path(const Value: string);
     procedure Setlast_error(const Value: string);
     procedure Setcreated_at(const Value: TDateTime);

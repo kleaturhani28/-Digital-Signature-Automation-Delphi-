@@ -58,6 +58,7 @@ type
     function Title: string;
     function Meta: ISignMeta;
     function PdfFilePath: string;
+    function ExternalId: string;
     function Recipients: IReadOnlyList<ISignRecipient>;
     function AddRecipients: ISignRecipient;
 
@@ -67,6 +68,7 @@ type
     procedure SetTitle(const Value: string);
     procedure SetMeta(const Value: ISignMeta);
     procedure SetPdfFilePath(const Value: string);
+    procedure SetExternalId(const Value: string);
 
   // procedure Setcallback(const Value: Icallback);
   end;

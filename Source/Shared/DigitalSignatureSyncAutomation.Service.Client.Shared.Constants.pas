@@ -14,6 +14,13 @@ type
 
     type
 
+      SubscriberTriggerParameters = record
+      public
+        const
+          Channel = 'digitalsignaturesyncautomation.domainevents';
+          EventName = 'documentready';
+      end;
+
       Application = record
       public
         const
@@ -47,6 +54,27 @@ type
           ProtocolReaderAddressOption = 'pcurl';
           ProtocolReaderAddressOptionShort = 'pcu';
 
+          SubscribeCommand = 'subscribe';
+          SubscribeCommandAlias = 'sub';
+
+          EndPointUrlOption = 'url';
+          EndPointUrlOptionShort = 'url';
+
+          VariableOption = 'variable';
+          VariableOptionShort = 'var';
+
+          ProtocolReaderAddress = 'pcurl';
+          ProtocolReaderAddressShort = 'pcu';
+
+          ProtocolReaderPort = 'pcport';
+          ProtocolReaderPortShort = 'pcp';
+
+          MessageOption = 'message';
+          MessageOptionShort = 'msg';
+
+          UUIDOption = 'uuid';
+          UUIDOptionShort = 'uuid';
+
           CallbackServerCodeOption = 'async';
           CallbackServerCodeOptionShort = 'a';
       end;
@@ -54,8 +82,6 @@ type
       Endpoint = record
       public
         const
-          //      UrlPOST = 'https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/services/rest';
-          //      UrlGET = 'https://ec.europa.eu/digital-building-blocks/DSS/webapp-demo/services/rest';
           URLPOST = 'https://app.documenso.com/api/v2';
           URLGET = 'https://app.documenso.com/api/v2';
       end;

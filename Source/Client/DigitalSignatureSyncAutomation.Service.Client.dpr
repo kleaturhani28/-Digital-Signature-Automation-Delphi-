@@ -119,7 +119,11 @@ uses
   DigitalSignatureSyncAutomation.Service.Client.Shared.Utils in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Utils.pas',
   DigitalSignatureSyncAutomation.Service.Client.Shared.Constants in '..\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas',
   Fido.CommandLine.Intf in 'C:\LibrariesDelphi\klethings\Fido.CommandLine.Intf.pas',
-  Fido.CommandLine in 'C:\LibrariesDelphi\klethings\Fido.CommandLine.pas';
+  Fido.CommandLine in 'C:\LibrariesDelphi\klethings\Fido.CommandLine.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.Intf in '..\Callback\Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback in '..\Callback\Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback.Intf in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback.Intf.pas',
+  DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback in 'Domain\UseCases\DigitalSignatureSyncAutomation.Service.Client.Domain.UseCase.HandleSignatureCallback.pas';
 
 var
   Server: IApiServer;

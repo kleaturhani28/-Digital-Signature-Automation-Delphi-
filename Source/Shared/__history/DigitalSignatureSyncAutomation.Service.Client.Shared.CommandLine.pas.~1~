@@ -1,7 +1,0 @@
-unit DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine;
-
-interface
-
-implementation
-
-end.

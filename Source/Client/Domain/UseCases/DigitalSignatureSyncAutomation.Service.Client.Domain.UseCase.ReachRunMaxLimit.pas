@@ -39,14 +39,13 @@ var
 begin
   Guard.CheckNotNull(Entity, 'SignatureRequests');
 
-  Result := (Entity.max_attempts <> 0);
-  // and (Entity.max_attempts = Entity.ACTUAL_RUN);
+  Result := (Entity.max_attempts > 0) and (Entity.attempts >= Entity.max_attempts);
 
-  if Result then
-    Exit;
-
-  //  Entity.SetACTUAL_RUN(Entity.ACTUAL_RUN + 1);
-  FRepository.Update(Entity);
+  //  if Result then
+  //    Exit;
+  //
+  //  //  Entity.SetACTUAL_RUN(Entity.ACTUAL_RUN + 1);
+  //  FRepository.Update(Entity);
 
 end;
 

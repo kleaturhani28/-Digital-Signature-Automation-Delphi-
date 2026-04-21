@@ -36,7 +36,7 @@ type
     FRepositoryJobRequests: ISignatureJobRequestsRepository;
     FRepositoryJobLog: ISignatureJobRequestsLogRepository;
   public
-    function Run(const ID_Richieste_Firma: string): string;
+    function Run(const JobId: integer): string;
 
     constructor Create(
         const RepositoryJobLog: ISignatureJobRequestsLogRepository;
@@ -64,7 +64,7 @@ begin
   FLogger := Utilities.CheckNotNullAndSet(Logger, 'Logger');
 end;
 
-function TDownloadSignedPDFFileUseCase.Run(const ID_Richieste_Firma: string): string;
+function TDownloadSignedPDFFileUseCase.Run(const JobId: integer): string;
 var
   WebServer: IShared<THTTPClient>;
   PDFResponse: IHttpResponse;
@@ -74,8 +74,9 @@ var
   URL, Token: string;
   EntityLog: ISignatureJobRequestsLog;
 begin
-  //  EntityRequest := FRepositoryJobRequests.GetPDFByExternalId(ID_Richieste_Firma);
-  URL := Format('%s/signatures/%s/signedDocument', [Constants.Endpoint.UrlGET, EntityRequest.id]); // externalid
+  EntityRequest := FRepositoryJobRequests.GetPDFByExternalId(JobId.ToString);
+
+  URL := Format('%s/envelope/%s', [Constants.Endpoint.UrlGET, EntityRequest.external_id]);
 
   WebServer := Shared.Make(THTTPClient.Create);
   WebServer.SecureProtocols :=
@@ -103,12 +104,8 @@ begin
         end,
         function(const E: Exception): Boolean
         begin
-          FLogger.Warn(
-              'Signed PDF error downloading from "%s" and retry',
-              [FEntityJobRequestFactory.id],
-              E
-          ); // external id
-          result := True;
+          FLogger.Warn('Signed PDF error downloading for JobId %d. Retry. Error: %s', [JobId, E.Message]);
+          Result := True;
         end,
         MaxDownloadRetry,
         DownloadRetryTime

@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Callback.Presentation.Consumer.IDReady;
+
+interface
+
+implementation
+
+end.

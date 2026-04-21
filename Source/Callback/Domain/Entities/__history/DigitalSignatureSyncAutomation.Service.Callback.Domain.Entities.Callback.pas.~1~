@@ -1,0 +1,7 @@
+unit DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback;
+
+interface
+
+implementation
+
+end.

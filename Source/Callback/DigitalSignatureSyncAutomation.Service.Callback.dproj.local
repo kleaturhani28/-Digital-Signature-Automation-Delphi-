@@ -1,0 +1,38 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<BorlandProject>
+	<Transactions>
+    <Transaction>2026/04/21 14:56:59.000.558,C:\Users\User\OneDrive\Documents\Embarcadero\Studio\Projects\Project1.dproj=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\DigitalSignatureSyncAutomation.Service.Callback.dproj</Transaction>
+    <Transaction>2026/04/21 15:03:27.625,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.Intf.pas</Transaction>
+    <Transaction>2026/04/21 15:03:27.631,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Domain\Entities\DigitalSignatureSyncAutomation.Service.Callback.Domain.Entities.Callback.pas</Transaction>
+    <Transaction>2026/04/21 15:03:40.862,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:04:01.722,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Callback.Domain.UseCase.CallbackNotification.Intf.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:04:20.533,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:04:29.083,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Domain\UseCases\DigitalSignatureSyncAutomation.Service.Callback.Domain.UseCase.CallbackNotification.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:04:47.559,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:05:17.486,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Domain\DigitalSignatureSyncAutomation.Service.Callback.Domain.Repository.CallbackRequest.Intf.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:07:49.250,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:08:07.884,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Callback.Persistence.Repository.CallbackRequest.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:08:17.166,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:08:36.841,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Callback.Persistence.Gateway.Callback.Intf.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:09:35.427,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.sql</Transaction>
+    <Transaction>2026/04/21 15:09:51.025,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Persistence\Gateways\SQL\DIGITALSIGNATURESYNCAUTOMATION_SERVICE_CALLBACK_CALLBACKENTITYDOCBYIDQUERY.sql=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.sql</Transaction>
+    <Transaction>2026/04/21 15:10:46.352,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.sql</Transaction>
+    <Transaction>2026/04/21 15:11:01.368,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.rcs</Transaction>
+    <Transaction>2026/04/21 15:11:14.217,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Persistence\Gateways\DigitalSignatureSyncAutomation.Service.Callback.Persistence.Gateway.Callback.rcs=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.rcs</Transaction>
+    <Transaction>2026/04/21 15:16:44.247,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:17:14.367,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Presentation\Consumers\DigitalSignatureSyncAutomation.Service.Callback.Presentation.Consumer.IDReady.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:18:06.539,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:18:20.336,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Presentation\Controller\DigitalSignatureSyncAutomation.Service.Callback.Presentation.Controller.Health.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:19:05.587,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Constants.pas</Transaction>
+    <Transaction>2026/04/21 15:19:25.059,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\Persistence\Repositories\DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations.pas</Transaction>
+    <Transaction>2026/04/21 15:19:25.079,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\Persistence\Repositories\__history\DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations.pas.~1~</Transaction>
+    <Transaction>2026/04/21 15:19:25.106,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\Persistence\Repositories\__history\DigitalSignatureSyncAutomation.Service.Client.Shared.Persistence.Repository.DbMigrations.pas.~2~</Transaction>
+    <Transaction>2026/04/21 15:19:25.137,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.CommandLine.pas</Transaction>
+    <Transaction>2026/04/21 15:19:25.169,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Types.pas</Transaction>
+    <Transaction>2026/04/21 15:19:25.193,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Shared\DigitalSignatureSyncAutomation.Service.Client.Shared.Utils.pas</Transaction>
+    <Transaction>2026/04/21 15:22:10.586,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 15:22:30.444,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\DigitalSignatureSyncAutomation.Service.Callback.Registrations.pas=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\Unit1.pas</Transaction>
+    <Transaction>2026/04/21 16:29:12.812,=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.rc</Transaction>
+    <Transaction>2026/04/21 16:29:34.352,C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\DigitalSignatureSyncAutomation.Service.Callback.Gateways.rc=C:\GitProjects_Klea\DigitalSignatureAutomationDelphi\Source\Callback\New1.rc</Transaction>
+  </Transactions>
+</BorlandProject>
